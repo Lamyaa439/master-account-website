@@ -1,0 +1,212 @@
+/* 
+Design tokens: colors, typography, spacing
+*/
+
+:root {
+    /* Primitives: the brand palette (never used directly in components) */
+    --espresso-900: #2A1F18;
+    --espresso-800: #3D3028;   /* Slightly lighter espresso, used for hover */
+    --bronze-500: #A98C66;
+    --bronze-300: #C4A882;
+    --bronze-700: #7A6347;
+    --beige-200: #F2EDE7;
+    --beige-100: #F9F8F6;
+    --beige-300: #E7E2DC;
+    --neutral-800: #333333;
+    --neutral-600: #6B5F52;
+    --white: #FFFFFF;
+    --whatsapp-500: #25D366;
+    --whatsapp-600: #1EBE5A;
+    --whatsapp-900: #075E54;
+
+    /* Semantic tokens: components use */
+
+    /* Backgrounds */
+    --color-bg-page: var(--beige-100);        /* Main page background */
+    --color-bg-alt: var(--beige-200);         /* Alternate sections, sector cards, icon boxes */
+    --color-bg-surface: var(--white);         /* Cards, form, FAQ items */
+    --color-bg-inverse: var(--espresso-900);  /* Hero, header A, footer, services CTA card */
+
+    /* Text*/
+    --color-text-primary: var(--neutral-800);     /* Body text, section titles */
+    --color-text-strong: var(--espresso-900);     /* Card titles, emphasized text */
+    --color-text-secondary: var(--neutral-600);   /* Descriptions, captions, placeholders */
+    --color-text-accent: var(--bronze-700);       /* Bronze text on light backgrounds (quote, form labels) */
+    --color-text-on-inverse: var(--white);        /* Text on dark backgrounds */
+    --color-text-on-inverse-muted: var(--bronze-300); /* Secondary text on dark backgrounds */
+
+    /* Accent & lines */
+    --color-accent: var(--bronze-500);   /* Icons, title underlines, stat numbers, timeline */
+    --color-border: var(--beige-300);    /* Card and field borders, dividers */
+    --color-focus: var(--bronze-500);    /* Focus rings, focused field border */
+
+    /* Buttons */
+    --color-btn-primary-bg: var(--espresso-900);   /* Submit button */
+    --color-btn-primary-text: var(--white);
+    --color-btn-primary-hover: var(--espresso-800);
+    --color-btn-secondary-bg: var(--bronze-300);   
+    --color-btn-secondary-text: var(--espresso-900);
+
+    /* WhatsApp */
+    --color-whatsapp-bg: var(--whatsapp-500);
+    --color-whatsapp-bg-hover: var(--whatsapp-600);
+    --color-whatsapp-fg: var(--espresso-900);       /* Text & icon on the green button */
+    --color-whatsapp-text: var(--whatsapp-900);     /* WhatsApp number on light backgrounds */
+
+    /* ____ Font ____ */
+    /* Fallbacks: shown while Cairo loads or if it fails, so Arabic text never looks broken */
+    --font-main: 'Cairo', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+
+    /* --- Type scale (mobile) --- */
+    --text-display: 32px;   --leading-display: 46px;  /* Hero headline */
+    --text-stat: 28px;      --leading-stat: 36px;     /* Stat numbers */
+    --text-h2: 28px;        --leading-h2: 40px;       /* Section titles */
+    --text-h3: 20px;        --leading-h3: 32px;       /* Founder name */
+    --text-lead: 15px;      --leading-lead: 24px;     /* Hero description */
+    --text-h4: 16px;        --leading-h4: 26px;       /* Card titles */
+    --text-body: 16px;      --leading-body: 26px;     /* Paragraphs, buttons */
+    --text-body-sm: 15px;   --leading-body-sm: 24px;  /* Card descriptions */
+    --text-small: 14px;     --leading-small: 22px;    /* Form labels, issuer names */
+    --text-micro: 13px;     --leading-micro: 20px;    /* Privacy note, copyright */
+
+    /* --- Spacing (4px grid) --- */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --space-24: 96px;
+
+    /* --- Corner radius --- */
+    --radius-md: 12px;     /* Cards and form fields */
+    --radius-lg: 16px;     /* Large cards */
+    --radius-full: 999px;  /* Pill buttons and badges */
+
+    /* --- Layout --- */
+    --container-max: 1200px;
+    --page-gutter: 16px;
+    --section-padding: var(--space-12);  /* 48px on mobile */
+    --header-height: 64px;
+}
+
+/* --- Desktop: only the values change, the names stay the same --- */
+@media (min-width: 1024px) {
+  :root {
+    --text-display: 56px;   --leading-display: 78px;
+    --text-stat: 44px;      --leading-stat: 56px;
+    --text-h2: 36px;        --leading-h2: 54px;
+    --text-h3: 24px;        --leading-h3: 40px;
+    --text-lead: 20px;      --leading-lead: 33px;
+    --text-h4: 18px;        --leading-h4: 28px;
+    --text-body-sm: 16px;   --leading-body-sm: 26px;
+
+    --section-padding: var(--space-24);  /* 96px */
+    --header-height: 80px;
+  }
+}
+
+/* ==============================================
+   2) RESET (so all browsers behave the same way)
+   ============================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-height);  /* Anchor links don't hide under the sticky header */
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--font-main);
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-page);
+    -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+    background: none;
+    border: none;
+}
+
+/* ==============================================
+   3) ACCESSIBILITY
+   ============================================== */
+
+/* Focus ring for keyboard users */
+:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+}
+
+/* Users who enabled "reduce motion" on their device */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Hidden on screen but read by screen readers (e.g. labels for icon-only links) */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* ==============================================
+   4) SHARED UTILITIES
+   ============================================== */
+
+/* Container: centers content at max 1200px with a 16px side gutter */
+.container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--page-gutter);
+}
+
+/* Vertical spacing for every section */
+.section {
+    padding-block: var(--section-padding);
+}
