@@ -18,6 +18,9 @@ Design tokens: colors, typography, spacing
     --whatsapp-500: #25D366;
     --whatsapp-600: #1EBE5A;
     --whatsapp-900: #075E54;
+    --white-alpha-8: rgba(255, 255, 255, 0.08);
+    --white-alpha-12: rgba(255, 255, 255, 0.12);
+
 
     /* Semantic tokens: components use */
 
@@ -26,7 +29,9 @@ Design tokens: colors, typography, spacing
     --color-bg-alt: var(--beige-200);         /* Alternate sections, sector cards, icon boxes */
     --color-bg-surface: var(--white);         /* Cards, form, FAQ items */
     --color-bg-inverse: var(--espresso-900);  /* Hero, header A, footer, services CTA card */
-
+    --color-bg-inverse-subtle: var(--white-alpha-8);  /* Subtle surfaces on dark (menu button) */
+    --color-border-inverse: var(--white-alpha-12);    /* Dividers and borders on dark */
+    
     /* Text*/
     --color-text-primary: var(--neutral-800);     /* Body text, section titles */
     --color-text-strong: var(--espresso-900);     /* Card titles, emphasized text */
