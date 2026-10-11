@@ -1,0 +1,382 @@
+---
+/* =============================================
+Header: logo, navigation, WhatsApp CTA, mobile menu
+=============================================== */
+
+import logo from '../assest/logo.svg'
+import ListIcon from '@phosphor-icons/core/assets/regular/list.svg';
+import XIcon from '@phosphor-icons/core/assets/regular/x.svg';
+import CaretLeftIcon from '@phosphor-icons/core/assets/regular/caret-left.svg';
+import WhatsappIcon from '@phosphor-icons/core/assets/regular/whatsapp-logo.svg';
+
+// desktop navigation: 6 links only, so they fit in one row
+const desktopLinks = [
+    { label: 'من نحن', href: '/#about'},
+    { label: 'خدماتنا', href: '/#services'},
+    { label: 'القطاعات', href: '/#sectors'},
+    { label: 'التراخيص', href: '/#licenses'},
+    { label: 'الأسئلة الشائعة', href: '/#faq'},
+    { label: 'تواصل معنا', href: '/#contact'},
+];
+
+// Mobile menu: all sections
+const mobileLinks = [
+    { label: 'من نحن', href: '/#about' },
+    { label: 'خدماتنا', href: '/#services' },
+    { label: 'القطاعات', href: '/#sectors' },
+    { label: 'الشريك المؤسس', href: '/#founder' },
+    { label: 'التراخيص والاعتمادات', href: '/#licenses' },
+    { label: 'كيف نعمل', href: '/#process' },
+    { label: 'لماذا نحن', href: '/#why-us' },
+    { label: 'الأسئلة الشائعة', href: '/#faq' },
+    { label: 'تواصل معنا', href: '/#contact' },
+];
+
+const whatsappUrl = 'https://wa.me/966509275257?text=' + encodeURIComponent('السلام عليكم، أبي استفسر عن ..');
+
+---
+
+<!-- ============
+      HTML 
+================ -->
+
+<header class='site-header'>
+    <div class='container header-inner'>
+        <!-- Brand  -->
+         <a href="/" class="brand">
+            <span>
+                <img src={logo.src} alt="" width="36" height="36" />           
+            </span>
+            <span class="brand-text">
+                <span class="brand-name">شركة الحساب الرئيسي لخدمات المحاسبة</span>
+                <span class="brand-tagline">محاسبون ومراجعون قانونيون</span>
+            </span>
+        </a>
+
+        <!-- desktop navigation -->
+        <nav class="desktop-nav" aria-label="القائمة الرئيسية">
+            <ul>
+                {desktopLinks.map((link) => (
+                    <li>
+                        <a href={link.href}>{link.label}</a>
+                    </li>
+                ))}
+            </ul>
+        </nav>
+
+        <!-- Desktop WhatsApp CTA -->
+        <a
+           class="header-cta"
+           href={whatsappUrl}
+           target="_blank"
+           rel="noopener"
+           data-event="whatsapp_click"
+           data-location="header"
+        >
+        <span class="icon"><WhatsappIcon width={20} height={20} aria-hidden="true" /></span>
+        <span>اطلب عرض سعر عبر واتساب</span>
+        </a>
+
+        <!-- Mobile menu button -->
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="فتح القائمة"
+        >
+          <span class="icon icon-open"><ListIcon width={24} height={24} aria-hidden="true" /></span>
+          <span class="icon icon-close"><XIcon width={24} height={24} aria-hidden="true" /></span>
+        </button>
+
+    </div>
+
+    <!-- Mobile menu -->
+    <nav id="mobile-menu" class="mobile-menu" aria-label="قائمة الأقسام" hidden>
+        <ul class="container">
+            {mobileLinks.map((link) => (
+            <li>
+                <a href={link.href}>
+                    <span>{link.label}</span>
+                    <span class="icon"><CaretLeftIcon width={18} height={18} aria-hidden="true" /></span>
+                </a>
+            </li>
+            ))}
+        </ul>
+  </nav>
+</header>
+
+<!-- ============
+      CSS
+============== -->
+
+<style>
+  /* ---------- Bar ---------- */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--color-bg-inverse);
+    color: var(--color-text-on-inverse);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: var(--header-height);
+  }
+
+  .icon {
+    display: inline-flex;
+  }
+
+  /* ---------- Brand ---------- */
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  .brand-logo {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    background-color: var(--color-bg-surface);
+    border-radius: var(--radius-md);
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .brand-name {
+    font-size: var(--text-small);
+    line-height: var(--leading-small);
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .brand-tagline {
+    font-size: var(--text-micro);
+    line-height: var(--leading-micro);
+    font-weight: 600;
+    color: var(--color-text-on-inverse-muted);
+  }
+
+  /* ---------- Mobile menu button ---------- */
+  .menu-toggle {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: var(--color-text-on-inverse-muted);
+    background-color: var(--color-bg-inverse-subtle);
+    border: 1px solid var(--color-border-inverse);
+    border-radius: var(--radius-md);
+  }
+
+  .menu-toggle[aria-expanded='false'] .icon-close,
+  .menu-toggle[aria-expanded='true'] .icon-open {
+    display: none;
+  }
+
+  /* ---------- Mobile menu ---------- */
+  .mobile-menu {
+    position: fixed;
+    inset-inline: 0;
+    top: var(--header-height);
+    bottom: 0;
+    overflow-y: auto;
+    padding-block: var(--space-4);
+    background-color: var(--color-bg-inverse);
+  }
+
+  .mobile-menu[hidden] {
+    display: none;
+  }
+
+  .mobile-menu ul {
+    list-style: none;
+  }
+
+  .mobile-menu a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 56px;
+    font-size: var(--text-body);
+    border-bottom: 1px solid var(--color-border-inverse);
+  }
+
+  .mobile-menu a .icon {
+    color: var(--color-text-on-inverse-muted);
+  }
+
+  /* ---------- Desktop-only items (hidden on mobile) ---------- */
+  .desktop-nav,
+  .header-cta {
+    display: none;
+  }
+
+  /* ---------- Desktop ---------- */
+  @media (min-width: 1200px) {
+    .menu-toggle,
+    .mobile-menu {
+      display: none;
+    }
+
+    .brand-name {
+      font-size: var(--text-body);
+      line-height: var(--leading-body);
+    }
+
+    .brand-tagline {
+      font-size: var(--text-small);
+      line-height: var(--leading-small);
+    }
+
+    .desktop-nav {
+      display: block;
+    }
+
+    .desktop-nav ul {
+      display: flex;
+      gap: var(--space-6);
+      list-style: none;
+    }
+
+    .desktop-nav a {
+      font-size: var(--text-small);
+      font-weight: 600;
+      color: var(--color-text-on-inverse-muted);
+      text-underline-offset: 8px;
+    }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      min-height: 44px;
+      padding-inline: var(--space-5);
+      font-size: var(--text-small);
+      font-weight: 700;
+      color: var(--color-whatsapp-bg);
+      border: 1.5px solid var(--color-whatsapp-bg);
+      border-radius: var(--radius-full);
+    }
+  }
+
+  /* Hover states: mouse devices only */
+  @media (min-width: 1200px) and (hover: hover) {
+    .desktop-nav a:hover {
+      color: var(--color-text-on-inverse);
+      text-decoration: underline;
+      text-decoration-color: var(--color-accent);
+    }
+
+    .header-cta:hover {
+      color: var(--color-whatsapp-fg);
+      background-color: var(--color-whatsapp-bg);
+    }
+  }
+
+  /* ---------- State B: after the hero scrolls away ---------- */
+  .site-header {
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .site-header.is-scrolled {
+    background-color: var(--color-bg-surface);
+    color: var(--color-text-strong);
+    box-shadow: 0 1px 0 var(--color-border);
+  }
+
+  .site-header.is-scrolled .brand-tagline,
+  .site-header.is-scrolled .desktop-nav a {
+    color: var(--color-text-secondary);
+  }
+
+  .site-header.is-scrolled .brand-logo {
+    border: 1px solid var(--color-border);
+  }
+
+  .site-header.is-scrolled .menu-toggle {
+    color: var(--color-accent);
+    background-color: var(--color-bg-alt);
+    border-color: var(--color-border);
+  }
+
+  .site-header.is-scrolled .header-cta {
+    color: var(--color-whatsapp-fg);
+    background-color: var(--color-whatsapp-bg);
+  }
+
+  @media (min-width: 1200px) and (hover: hover) {
+    .site-header.is-scrolled .desktop-nav a:hover {
+      color: var(--color-text-strong);
+    }
+  }
+</style>
+
+<!-- ================
+    TypeScript
+ ================ -->
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const menu = document.querySelector<HTMLElement>('#mobile-menu');
+
+  if (toggle && menu) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'إغلاق القائمة' : 'فتح القائمة');
+      menu.hidden = !open;
+      // Lock page scroll behind the open menu
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+    };
+
+    toggle.addEventListener('click', () => {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    // Close after choosing a section
+    menu.addEventListener('click', (event) => {
+      if ((event.target as HTMLElement).closest('a')) setOpen(false);
+    });
+
+    // Close with the Esc key and return focus to the button
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !menu.hidden) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    // Close if the screen grows to desktop size while open
+    window.matchMedia('(min-width: 1200px)').addEventListener('change', (event) => {
+      if (event.matches) setOpen(false);
+    });
+  }
+
+  // Switch header to the white state once the hero is out of view
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const hero = document.querySelector<HTMLElement>('#hero');
+
+  if (header && hero) {
+    new IntersectionObserver(([entry]) => {
+      header.classList.toggle('is-scrolled', !entry.isIntersecting);
+    }, {
+      // Switch when the hero's bottom passes under the header
+      rootMargin: '-80px 0px 0px 0px',
+    }).observe(hero);
+  }
+</script>
