@@ -9,6 +9,8 @@ import XIcon from '@phosphor-icons/core/assets/regular/x.svg';
 import CaretLeftIcon from '@phosphor-icons/core/assets/regular/caret-left.svg';
 import WhatsappIcon from '@phosphor-icons/core/assets/regular/whatsapp-logo.svg';
 
+import { whatsappLink } from '../data/contact';
+
 // desktop navigation: 6 links only, so they fit in one row
 const desktopLinks = [
     { label: 'من نحن', href: '/#about'},
@@ -32,8 +34,7 @@ const mobileLinks = [
     { label: 'تواصل معنا', href: '/#contact' },
 ];
 
-const whatsappUrl = 'https://wa.me/966509275257?text=' + encodeURIComponent('السلام عليكم، أبي استفسر عن ..');
-
+const whatsappUrl = whatsappLink('السلام عليكم، اتواصل معكم من الموقع وأبي أطلب عرض سعر');
 ---
 
 <!-- ============
