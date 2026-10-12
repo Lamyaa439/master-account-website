@@ -58,6 +58,10 @@ Design tokens: colors, typography, spacing
     --color-whatsapp-fg: var(--espresso-900);       /* Text & icon on the green button */
     --color-whatsapp-text: var(--whatsapp-900);     /* WhatsApp number on light backgrounds */
 
+    /* Hero headline highlight gradient */
+    --color-highlight: var(--bronze-300);
+    --color-highlight-soft: var(--beige-300);
+
     /* ____ Font ____ */
     /* Fallbacks: shown while Cairo loads or if it fails, so Arabic text never looks broken */
     --font-main: 'Cairo', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
