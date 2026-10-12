@@ -1,0 +1,317 @@
+---
+/* ==============================================
+   Hero: headline, trust badge, stats, main CTAs
+   ============================================== */
+import WhatsappIcon from '@phosphor-icons/core/assets/regular/whatsapp-logo.svg';
+import { whatsappLink } from '../data/contact';
+
+// Order = RTL reading order (first item appears on the right)
+const stats = [
+  { prefix: '+', value: '50', label: 'عميلاً' },
+  { prefix: '+', value: '35', label: 'سنة خبرة فريق العمل' },
+  { prefix: '+', value: '5', label: 'قطاعات حيوية' },
+];
+
+const whatsappUrl = whatsappLink('السلام عليكم، اتواصل معكم من الموقع وأبي أطلب عرض سعر');
+---
+
+<!-- ============
+      HTML 
+================ -->
+
+<section id="hero" class="hero">
+  <div class="container hero-inner">
+    <!-- Trust badge -->
+    <p class="badge">
+      <span class="badge-dot" aria-hidden="true"></span>
+      عضو الهيئة السعودية للمراجعين والمحاسبين SOCPA
+    </p>
+
+    <!-- Headline -->
+    <h1 class="title">
+      قوائمك المالية <span class="highlight">معتمدة ومرفوعة</span>
+      على منصة "<span class="highlight">قوائم</span>" دون عناء
+    </h1>
+    <span class="title-accent" aria-hidden="true"></span>
+
+    <!-- Description -->
+    <p class="description">
+      شركة الحساب الرئيسي لخدمات المحاسبة والمراجعة القانونية — شريكك المهني
+      المرخّص لخدمات المراجعة والزكاة والاستشارات الضريبية
+    </p>
+
+    <!-- Stats -->
+    <dl class="stats">
+      {stats.map((stat) => (
+        <div class="stat">
+          <dt class="stat-label">{stat.label}</dt>
+          <dd class="stat-value">
+            {stat.prefix}<span class="count" data-target={stat.value}>{stat.value}</span>
+          </dd>
+        </div>
+      ))}
+    </dl>
+
+    <!-- CTAs -->
+    <div id="hero-ctas" class="ctas">
+      <a
+        class="btn btn-whatsapp"
+        href={whatsappUrl}
+        target="_blank"
+        rel="noopener"
+        data-event="whatsapp_click"
+        data-location="hero"
+      >
+        <span class="icon"><WhatsappIcon width={22} height={22} aria-hidden="true" /></span>
+        <span>اطلب عرض سعر عبر واتساب</span>
+      </a>
+
+      <a class="btn btn-ghost" href="/#services">تعرّف على خدماتنا</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============
+      CSS
+============== -->
+
+<style>
+  /* ---------- Section ---------- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: var(--space-10) var(--space-12);
+    color: var(--color-text-on-inverse);
+    background-color: var(--color-bg-inverse);
+    /* Subtle bronze glow + grid pattern */
+    background-image:
+      radial-gradient(
+        circle at 85% 0%,
+        color-mix(in srgb, var(--color-accent) 14%, transparent),
+        transparent 60%
+      ),
+      linear-gradient(color-mix(in srgb, var(--color-accent) 6%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--color-accent) 6%, transparent) 1px, transparent 1px);
+    background-size: auto, 64px 64px, 64px 64px;
+  }
+
+  .hero-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .icon {
+    display: inline-flex;
+  }
+
+  /* ---------- Badge ---------- */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    font-size: var(--text-small);
+    line-height: var(--leading-small);
+    font-weight: 600;
+    color: var(--color-text-on-inverse-muted);
+    background-color: var(--color-bg-inverse-subtle);
+    border: 1px solid var(--color-border-inverse);
+    border-radius: var(--radius-full);
+  }
+
+  .badge-dot {
+    flex-shrink: 0;
+    width: 6px;
+    height: 6px;
+    background-color: var(--color-accent);
+    border-radius: var(--radius-full);
+  }
+
+  /* ---------- Headline ---------- */
+  .title {
+    max-width: 18ch;
+    margin-block-start: var(--space-6);
+    font-size: var(--text-display);
+    line-height: var(--leading-display);
+    font-weight: 800;
+  }
+
+  .highlight {
+    background-image: linear-gradient(
+      90deg,
+      var(--color-highlight),
+      var(--color-highlight-soft),
+      var(--color-highlight)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .title-accent {
+    width: 96px;
+    height: 2px;
+    margin-block-start: var(--space-4);
+    background-image: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+  }
+
+  /* ---------- Description ---------- */
+  .description {
+    max-width: 60ch;
+    margin-block-start: var(--space-5);
+    font-size: var(--text-lead);
+    line-height: var(--leading-lead);
+    color: var(--color-text-on-inverse-muted);
+  }
+
+  /* ---------- Stats ---------- */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: 100%;
+    max-width: 720px;
+    margin-block-start: var(--space-8);
+    padding-block: var(--space-4);
+    background-color: var(--color-bg-inverse-subtle);
+    border: 1px solid var(--color-border-inverse);
+    border-radius: var(--radius-lg);
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column-reverse; /* Value above label visually, label first in HTML for screen readers */
+    gap: var(--space-1);
+    padding-inline: var(--space-2);
+  }
+
+  .stat + .stat {
+    border-inline-start: 1px solid var(--color-border-inverse);
+  }
+
+  .stat-value {
+    font-size: var(--text-stat);
+    line-height: var(--leading-stat);
+    font-weight: 800;
+    color: var(--color-accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat-label {
+    font-size: var(--text-small);
+    line-height: var(--leading-small);
+    font-weight: 500;
+    color: var(--color-text-on-inverse-muted);
+  }
+
+  /* ---------- CTAs ---------- */
+  .ctas {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    width: 100%;
+    margin-block-start: var(--space-8);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 56px;
+    padding-inline: var(--space-8);
+    font-size: var(--text-body);
+    font-weight: 700;
+    border-radius: var(--radius-full);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .btn-whatsapp {
+    color: var(--color-whatsapp-fg);
+    background-color: var(--color-whatsapp-bg);
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--color-whatsapp-bg) 30%, transparent);
+  }
+
+  .btn-ghost {
+    color: var(--color-text-on-inverse-muted);
+    border: 1px solid var(--color-border-inverse);
+  }
+
+  /* ---------- Desktop ---------- */
+  @media (min-width: 1024px) {
+    .hero {
+      padding-block: var(--space-24);
+    }
+
+    .title {
+      max-width: 22ch;
+      margin-block-start: var(--space-8);
+    }
+
+    .stats {
+      padding-block: var(--space-6);
+    }
+
+    .ctas {
+      flex-direction: row;
+      justify-content: center;
+      width: auto;
+      margin-block-start: var(--space-10);
+    }
+  }
+
+  /* Hover states: mouse devices only */
+  @media (hover: hover) {
+    .btn-whatsapp:hover {
+      background-color: var(--color-whatsapp-bg-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost:hover {
+      color: var(--color-text-on-inverse);
+      border-color: var(--color-accent);
+    }
+  }
+</style>
+
+<!-- ================
+    TypeScript
+ ================ -->
+ 
+<script>
+  const counters = document.querySelectorAll<HTMLElement>('.count');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Fast at the start, slows down near the end
+  const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
+
+  const animate = (el: HTMLElement) => {
+    const target = Number(el.dataset.target);
+    const duration = 1500; // ms
+    const start = performance.now();
+
+    const tick = (now: number) => {
+      const progress = Math.min((now - start) / duration, 1);
+      el.textContent = String(Math.round(easeOut(progress) * target));
+      if (progress < 1) requestAnimationFrame(tick);
+    };
+
+    requestAnimationFrame(tick);
+  };
+
+  if (!prefersReducedMotion) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        animate(entry.target as HTMLElement);
+        observer.unobserve(entry.target); // Run once only
+      });
+    }, { threshold: 0.5 });
+
+    counters.forEach((el) => {
+      el.textContent = '0';
+      observer.observe(el);
+    });
+  }
+</script>
