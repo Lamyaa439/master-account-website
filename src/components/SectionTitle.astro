@@ -1,0 +1,47 @@
+---
+/* ==============================================
+   Section title with bronze underline (used by every section)
+   ============================================== */
+   
+interface Props {
+  title: string;
+  id: string; // Lets the parent <section> point to this heading via aria-labelledby
+}
+
+const { title, id } = Astro.props;
+---
+
+<div class="section-title">
+  <h2 id={id}>{title}</h2>
+  <span class="underline" aria-hidden="true"></span>
+</div>
+
+<style>
+  .section-title {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    margin-block-end: var(--space-8);
+  }
+
+  h2 {
+    font-size: var(--text-h2);
+    line-height: var(--leading-h2);
+    font-weight: 700;
+    color: var(--color-text-primary);
+  }
+
+  .underline {
+    width: 64px;
+    height: 4px;
+    background-color: var(--color-accent);
+    border-radius: var(--radius-full);
+  }
+
+  @media (min-width: 1024px) {
+    .section-title {
+      margin-block-end: var(--space-10);
+    }
+  }
+</style>
