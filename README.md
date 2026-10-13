@@ -30,7 +30,7 @@ pnpm preview   # preview the production build locally
 src/
 ├── assets/ # Logo, founder photo, authority logos
 ├── components/ # One component per section (Header, Hero, Services...)
-├── data/ # Editable content (services, sectors, licenses, FAQ)
+├── data/ # Editable content + contact.ts
 ├── layouts/ # Layout.astro — base HTML wrapper for every page
 ├── pages/ # index.astro (homepage)
 └── styles/ # global.css — design tokens, reset, utilities
@@ -44,6 +44,12 @@ public/ # Static files served as-is (favicon)
 - Components use **semantic tokens only** — no hex values or primitives inside components.
 - Use logical properties (`margin-inline-start`, `padding-inline`) instead of left/right.
 
+## Contact details
+
+Phone, email, and WhatsApp number live in `src/data/contact.ts`.
+Always use `whatsappLink('message')` to build WhatsApp links — never hard-code the number in components.
+
+
 ## Roadmap
 
 - **V1:** Homepage (all sections), Google Analytics key events, Google Maps, WhatsApp
@@ -53,7 +59,7 @@ public/ # Static files served as-is (favicon)
 ## Before launch checklist
 
 - [ ] Remove `<meta name="robots" content="noindex, nofollow">` from `Layout.astro`
-- [ ] Replace the Astro favicon with the company logo
-- [ ] Replace the placeholder WhatsApp number in service card links
 - [ ] Verify Google Analytics key events (form submit, WhatsApp click, phone click)
 - [ ] Test on a real iPhone and Android device
+- [ ] Remove any temporary spacer blocks from `index.astro`
+- [ ] Test the header at widths between 1024px and 1199px (mobile menu still shown there)
