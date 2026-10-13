@@ -1,0 +1,122 @@
+---
+/* ==============================================
+   About: company overview + key facts grid
+   ============================================== */
+import SectionTitle from './SectionTitle.astro';
+import CalendarIcon from '@phosphor-icons/core/assets/regular/calendar-blank.svg';
+import UploadIcon from '@phosphor-icons/core/assets/regular/upload-simple.svg';
+import CheckCircleIcon from '@phosphor-icons/core/assets/regular/check-circle.svg';
+import GlobeIcon from '@phosphor-icons/core/assets/regular/globe.svg';
+
+// Order = RTL reading order (top-right first)
+const facts = [
+  { icon: CalendarIcon, text: 'تأسست في ديسمبر 2024' },
+  { icon: UploadIcon, text: 'رفع القوائم المالية مباشرة على منصة قوائم' },
+  { icon: CheckCircleIcon, text: 'إشراف مباشر من الشريك المؤسس على كل ملف' },
+  { icon: GlobeIcon, text: 'خدمة عن بُعد تغطي جميع مناطق المملكة' },
+];
+---
+
+<section id="about" class="section" aria-labelledby="about-title">
+  <div class="container">
+    <SectionTitle id="about-title" title="من نحن" />
+
+    <div class="about-grid">
+      <!-- Overview -->
+      <div class="overview">
+        <p>
+          شركة الحساب الرئيسي لخدمات المحاسبة والمراجعة القانونية، شركة مهنية مرخّصة
+          من الهيئة السعودية للمراجعين والمحاسبين برقم (990)، تأسست في ديسمبر 2024
+          لتقديم حلول محاسبية ومالية موثوقة لأصحاب المنشآت والأعمال في المملكة العربية السعودية.
+        </p>
+        <p>
+          نقدّم خدماتنا عن بُعد لعملائنا في مختلف مناطق المملكة وفق ما تتطلبه طبيعة كل خدمة،
+          بما يمكّنهم من الحصول على خدمة مهنية دقيقة وسريعة دون قيود الموقع الجغرافي.
+        </p>
+        <p>
+          نؤمن أن كل منشأة تستحق شريكاً محاسبياً يفهم احتياجاتها الفعلية،
+          ويقدّم لها الحل المناسب في الوقت المناسب.
+        </p>
+      </div>
+
+      <!-- Key facts -->
+      <div class="facts">
+        <h3 class="facts-title">أبرز الحقائق</h3>
+        <ul class="facts-grid">
+          {facts.map(({ icon: Icon, text }) => (
+            <li class="fact">
+              <span class="fact-icon"><Icon width={28} height={28} aria-hidden="true" /></span>
+              <span class="fact-text">{text}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-grid {
+    display: grid;
+    gap: var(--space-10);
+  }
+
+  /* ---------- Overview ---------- */
+  .overview {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    color: var(--color-text-primary);
+  }
+
+  /* ---------- Facts ---------- */
+  .facts-title {
+    margin-block-end: var(--space-4);
+    font-size: var(--text-h4);
+    line-height: var(--leading-h4);
+    font-weight: 700;
+    color: var(--color-text-primary);
+  }
+
+  .facts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+    list-style: none;
+  }
+
+  .fact {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    background-color: var(--color-bg-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  .fact-icon {
+    display: inline-flex;
+    color: var(--color-accent);
+  }
+
+  .fact-text {
+    font-size: var(--text-body-sm);
+    line-height: var(--leading-body-sm);
+    font-weight: 500;
+    color: var(--color-text-strong);
+  }
+
+  /* ---------- Desktop ---------- */
+  @media (min-width: 1024px) {
+    .about-grid {
+      grid-template-columns: 1.2fr 1fr; /* Overview on the right (RTL), facts on the left */
+      gap: var(--space-16, 64px);
+      align-items: start;
+    }
+
+    .overview {
+      max-width: 62ch;
+    }
+  }
+</style>
