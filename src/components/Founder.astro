@@ -1,0 +1,141 @@
+---
+/* ==============================================
+   Founder: photo, name, credentials, quote
+   ============================================== */
+import { Image } from 'astro:assets';
+import SectionTitle from './SectionTitle.astro';
+import founderPhoto from '../assets/founder.svg';
+
+const credentials = [
+  'بكالوريوس محاسبة — جامعة الملك سعود',
+  'حاصل على زمالة الهيئة السعودية للمراجعين والمحاسبين (SOCPA) — 2019',
+  'حاصل على عدة دورات داخلية وخارجية في المحاسبة والمراجعة والتحليل المالي والإداري',
+  'ترخيص مزاولة مهنة المحاسبة والمراجعة — 2023',
+  'عضوية الهيئة السعودية للمراجعين والمحاسبين (SOCPA)',
+  'خبرة تتجاوز 30 عاماً في إعداد القوائم المالية والمحاسبة والمراجعة والإدارة المالية في القطاعين العام والخاص',
+];
+---
+
+<section id="founder" class="section founder" aria-labelledby="founder-title">
+  <div class="container">
+    <SectionTitle id="founder-title" title="الشريك المؤسس" />
+
+    <div class="founder-grid">
+      <!-- Profile -->
+      <div class="profile">
+        <Image
+          class="photo"
+          src={founderPhoto}
+          alt="محمد بن عبدالله الغيهب، الشريك المؤسس"
+          widths={[160, 320, 640]}
+          sizes="(min-width: 1024px) 320px, 160px"
+          loading="lazy"
+        />
+        <h3 class="name">محمد بن عبدالله الغيهب</h3>
+        <p class="role">شريك مؤسس</p>
+      </div>
+
+      <!-- Credentials + quote -->
+      <div class="details">
+        <ul class="credentials">
+          {credentials.map((item) => <li>{item}</li>)}
+        </ul>
+
+        <blockquote class="quote">
+          <p>"يؤمن بأن جودة المراجعة تُصنع في التفاصيل — لذلك يشرف شخصياً على سير أعمال كل عميل"</p>
+        </blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .founder {
+    background-color: var(--color-bg-alt);
+  }
+
+  .founder-grid {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  /* ---------- Profile ---------- */
+  .profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .photo {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    /* border: 3px solid var(--color-accent);
+    border-radius: var(--radius-full);*/
+  }
+
+  .name {
+    margin-block-start: var(--space-5);
+    font-size: var(--text-h3);
+    line-height: var(--leading-h3);
+    font-weight: 700;
+    color: var(--color-text-primary);
+  }
+
+  .role {
+    margin-block-start: var(--space-1);
+    font-size: var(--text-small);
+    line-height: var(--leading-small);
+    font-weight: 500;
+    color: var(--color-text-secondary);
+  }
+
+  /* ---------- Credentials ---------- */
+  .credentials {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    list-style: none;
+  }
+
+  .credentials li {
+    position: relative;
+    padding-inline-start: var(--space-6);
+  }
+
+  /* Bronze bullet dot */
+  .credentials li::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0.65em;
+    width: 8px;
+    height: 8px;
+    background-color: var(--color-accent);
+    border-radius: var(--radius-full);
+  }
+
+  /* ---------- Quote ---------- */
+  .quote {
+    margin-block-start: var(--space-8);
+    padding-inline-start: var(--space-5);
+    border-inline-start: 3px solid var(--color-accent);
+    font-weight: 500;
+    color: var(--color-text-accent);
+  }
+
+  /* ---------- Desktop ---------- */
+  @media (min-width: 1024px) {
+    .founder-grid {
+      grid-template-columns: 1fr 1.6fr; /* Profile on the right (RTL), details on the left */
+      gap: var(--space-16);
+      align-items: center;
+    }
+
+    .photo {
+      width: 320px;
+      height: 320px;
+    }
+  }
+</style>
