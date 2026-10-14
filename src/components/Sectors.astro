@@ -1,0 +1,114 @@
+---
+/* ==============================================
+   Sectors: informational cards (not interactive)
+   ============================================== */
+
+
+import SectionTitle from './SectionTitle.astro';
+import { sectors } from '../data/sectors';
+
+import HardHatIcon from '@phosphor-icons/core/assets/regular/hard-hat.svg';
+import HeartbeatIcon from '@phosphor-icons/core/assets/regular/heartbeat.svg';
+import ShoppingBagIcon from '@phosphor-icons/core/assets/regular/shopping-bag.svg';
+import HandHeartIcon from '@phosphor-icons/core/assets/regular/hand-heart.svg';
+import BuildingsIcon from '@phosphor-icons/core/assets/regular/buildings.svg';
+
+// Icon for each sector, matched by id
+const icons = {
+  contracting: HardHatIcon,
+  medical: HeartbeatIcon,
+  retail: ShoppingBagIcon,
+  charities: HandHeartIcon,
+  'real-estate': BuildingsIcon,
+};
+---
+
+<!-- ============
+      HTML 
+================ -->
+
+<section id="sectors" class="section" aria-labelledby="sectors-title">
+  <div class="container">
+    <SectionTitle id="sectors-title" title="القطاعات التي نخدمها" />
+
+    <ul class="sectors-grid">
+      {sectors.map((sector) => {
+        const Icon = icons[sector.id as keyof typeof icons];
+        return (
+          <li class="sector">
+            <span class="sector-icon"><Icon width={24} height={24} aria-hidden="true" /></span>
+            <h3 class="sector-title">{sector.title}</h3>
+            <p class="sector-description">{sector.description}</p>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>
+
+<!-- ============
+      CSS
+============== -->
+
+<style>
+  .sectors-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+    list-style: none;
+  }
+
+  /* Last card spans the full row when the count is odd (5 sectors → 2 + 2 + 1) */
+  .sector:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .sector {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-5);
+    background-color: var(--color-bg-alt);
+    border-radius: var(--radius-md);
+  }
+
+  .sector-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-block-end: var(--space-2);
+    color: var(--color-accent);
+    background-color: var(--color-bg-surface);
+    border-radius: var(--radius-md);
+  }
+
+  .sector-title {
+    font-size: var(--text-h4);
+    line-height: var(--leading-h4);
+    font-weight: 700;
+    color: var(--color-text-strong);
+  }
+
+  .sector-description {
+    font-size: var(--text-body-sm);
+    line-height: var(--leading-body-sm);
+    color: var(--color-text-secondary);
+  }
+
+  /* ---------- Desktop: all 5 in one row ---------- */
+  @media (min-width: 1024px) {
+    .sectors-grid {
+      grid-template-columns: repeat(5, 1fr);
+      gap: var(--space-4);
+    }
+
+    .sector:last-child:nth-child(odd) {
+      grid-column: auto;
+    }
+
+    .sector {
+      padding: var(--space-6);
+    }
+  }
+</style>
