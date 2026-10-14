@@ -49,6 +49,54 @@ public/ # Static files served as-is (favicon)
 Phone, email, and WhatsApp number live in `src/data/contact.ts`.
 Always use `whatsappLink('message')` to build WhatsApp links — never hard-code the number in components.
 
+## Content files
+
+Editable content lives in `src/data/`:
+
+- `contact.ts` — phone, email, WhatsApp number, `whatsappLink()` helper
+- `services.ts` — the 7 services (used by service cards **and** the contact form dropdown)
+
+To add, remove, or reorder a service, edit `services.ts` only.
+If you add a service, also add its icon to the `icons` map in `Services.astro`.
+
+## Section conventions
+
+Every section follows the same pattern:
+
+```astro
+<section id="services" class="section" aria-labelledby="services-title">
+  <div class="container">
+    <SectionTitle id="services-title" title="خدماتنا" />
+    ...
+  </div>
+</section>
+```
+
+- Section `id` matches the header links (`/#services`)
+- Heading `id` = section id + `-title`
+
+| Section | Section id | Title id |
+|---|---|---|
+| Hero | `hero` | — |
+| من نحن | `about` | `about-title` |
+| خدماتنا | `services` | `services-title` |
+| القطاعات | `sectors` | `sectors-title` |
+| الشريك المؤسس | `founder` | `founder-title` |
+| التراخيص | `licenses` | `licenses-title` |
+| كيف نعمل | `process` | `process-title` |
+| لماذا نحن | `why-us` | `why-us-title` |
+| الأسئلة الشائعة | `faq` | `faq-title` |
+| تواصل معنا | `contact` | `contact-title` |
+
+## Service card behavior
+
+- **Mobile / tablet:** opens WhatsApp with a pre-filled message for that service
+- **Desktop with a mouse:** scrolls to the contact form with the service pre-selected
+- If the contact form isn't found, cards fall back to WhatsApp on all devices
+
+The contact form **must** use these ids for this to work:
+- Service dropdown: `id="contact-service"` (option values = service titles from `services.ts`)
+- Full name field: `id="contact-name"`
 
 ## Roadmap
 
@@ -63,3 +111,4 @@ Always use `whatsappLink('message')` to build WhatsApp links — never hard-code
 - [ ] Test on a real iPhone and Android device
 - [ ] Remove any temporary spacer blocks from `index.astro`
 - [ ] Test the header at widths between 1024px and 1199px (mobile menu still shown there)
+- [ ] On desktop, clicking a service card scrolls to the form with that service selected
