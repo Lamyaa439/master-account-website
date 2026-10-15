@@ -33,6 +33,7 @@ src/
 ├── data/ # Editable content + contact.ts
 ├── layouts/ # Layout.astro — base HTML wrapper for every page
 ├── pages/ # index.astro (homepage)
+├── scripts/      # Shared client scripts (copy.ts — any button with data-copy)
 └── styles/ # global.css — design tokens, reset, utilities
 public/ # Static files served as-is (favicon)
 ```
@@ -58,6 +59,16 @@ Editable content lives in `src/data/`:
 
 To add, remove, or reorder a service, edit `services.ts` only.
 If you add a service, also add its icon to the `icons` map in `Services.astro`.
+- `sectors.ts` — the 5 sectors
+- `licenses.ts` — licenses, numbers, and issuer logos
+
+## Images
+
+- Put images in `src/assets/` (not `public/`) so Astro optimizes them
+- Issuer logos go in `src/assets/logos/`
+- File names: English, lowercase, no spaces (e.g. `founder.jpg`, `socpa.svg`)
+- Rename files from the Terminal or VS Code, not Finder (Finder can add invisible characters)
+- Check names with `ls -b`
 
 ## Section conventions
 
@@ -112,3 +123,5 @@ The contact form **must** use these ids for this to work:
 - [ ] Remove any temporary spacer blocks from `index.astro`
 - [ ] Test the header at widths between 1024px and 1199px (mobile menu still shown there)
 - [ ] On desktop, clicking a service card scrolls to the form with that service selected
+- [ ] Confirm founder credentials wording with the client (fellowship line)
+- [ ] Test copy buttons on a real iPhone and Android
