@@ -1,0 +1,71 @@
+---
+/* ==============================================
+   WhatsApp CTA button (used in hero, why us, FAQ...)
+   Full width on mobile, auto width on desktop
+   ============================================== */
+   
+import WhatsappIcon from '@phosphor-icons/core/assets/regular/whatsapp-logo.svg';
+import { whatsappLink } from '../data/contact';
+
+interface Props {
+  label: string;     // Button text
+  message: string;   // Pre-filled WhatsApp message
+  location: string;  // Where the button is (for Google Analytics), e.g. "why-us"
+}
+
+const { label, message, location } = Astro.props;
+---
+
+<a
+  class="whatsapp-btn"
+  href={whatsappLink(message)}
+  target="_blank"
+  rel="noopener"
+  data-event="whatsapp_click"
+  data-location={location}
+>
+  <span class="icon"><WhatsappIcon width={22} height={22} aria-hidden="true" /></span>
+  <span>{label}</span>
+</a>
+
+<style>
+  .whatsapp-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    width: 100%;
+    min-height: 56px;
+    padding-inline: var(--space-8);
+    font-size: var(--text-body);
+    font-weight: 700;
+    color: var(--color-whatsapp-fg);
+    background-color: var(--color-whatsapp-bg);
+    border-radius: var(--radius-full);
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--color-whatsapp-bg) 25%, transparent);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .icon {
+    display: inline-flex;
+  }
+
+  .whatsapp-btn:active {
+    background-color: var(--color-whatsapp-bg-hover);
+  }
+
+  @media (min-width: 1024px) {
+    .whatsapp-btn {
+      display: inline-flex;
+      width: auto;
+    }
+  }
+
+  @media (hover: hover) {
+    .whatsapp-btn:hover {
+      background-color: var(--color-whatsapp-bg-hover);
+      transform: translateY(-1px);
+    }
+  }
+</style>

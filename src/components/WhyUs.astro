@@ -1,0 +1,137 @@
+---
+/* ==============================================
+   Why us: 5 reasons + WhatsApp CTA
+   Desktop: 3 per row, last row centered
+   ============================================== */
+
+import SectionTitle from './SectionTitle.astro';
+import WhatsAppButton from './WhatsAppButton.astro';
+
+import TargetIcon from '@phosphor-icons/core/assets/regular/target.svg';
+import LightningIcon from '@phosphor-icons/core/assets/regular/lightning.svg';
+import ChatCircleIcon from '@phosphor-icons/core/assets/regular/chat-circle.svg';
+import BriefcaseIcon from '@phosphor-icons/core/assets/regular/briefcase.svg';
+import MapPinIcon from '@phosphor-icons/core/assets/regular/map-pin.svg';
+
+const reasons = [
+  {
+    icon: TargetIcon,
+    title: 'دقة في الإنجاز',
+    description: 'التزام كامل بمعايير المراجعة السعودية والدولية في كل عملية',
+  },
+  {
+    icon: LightningIcon,
+    title: 'سرعة في الاستجابة',
+    description: 'الرد على جميع الاستفسارات خلال يوم عمل واحد',
+  },
+  {
+    icon: ChatCircleIcon,
+    title: 'فهم متطلبات العميل',
+    description: 'نبدأ كل خدمة بجلسة استماع لوضع منشأتك قبل اقتراح الحل',
+  },
+  {
+    icon: BriefcaseIcon,
+    title: 'مشورة مناسبة',
+    description: 'توصيات عملية مبنية على فهم عميق لأنظمة المحاسبة والزكاة والضرائب السعودية',
+  },
+  {
+    icon: MapPinIcon,
+    title: 'تغطية شاملة',
+    description: 'خدماتنا عن بُعد لجميع مناطق المملكة وفق ما تسمح به متطلبات الخدمة',
+  },
+];
+---
+
+<section id="why-us" class="section" aria-labelledby="why-us-title">
+  <div class="container">
+    <SectionTitle id="why-us-title" title="لماذا نحن" />
+
+    <ul class="reasons">
+      {reasons.map(({ icon: Icon, title, description }) => (
+        <li class="reason">
+          <span class="reason-icon"><Icon width={22} height={22} aria-hidden="true" /></span>
+          <div>
+            <h3 class="reason-title">{title}</h3>
+            <p class="reason-description">{description}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <div class="cta">
+      <WhatsAppButton
+        label="اطلب عرض سعر عبر واتساب"
+        message="السلام عليكم، اتواصل معكم من الموقع وأبي أطلب عرض سعر"
+        location="why-us"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .reasons {
+    --reasons-gap: var(--space-6);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--reasons-gap);
+    list-style: none;
+  }
+
+  .reason {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  .reason-icon {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    color: var(--color-accent);
+    background-color: var(--color-bg-alt);
+    border-radius: var(--radius-md);
+  }
+
+  .reason-title {
+    font-size: var(--text-h4);
+    line-height: var(--leading-h4);
+    font-weight: 700;
+    color: var(--color-text-strong);
+  }
+
+  .reason-description {
+    margin-block-start: var(--space-1);
+    font-size: var(--text-body-sm);
+    line-height: var(--leading-body-sm);
+    color: var(--color-text-secondary);
+  }
+
+  .cta {
+    margin-block-start: var(--space-10);
+  }
+
+  /* ---------- Desktop: 3 per row, last row centered ---------- */
+  @media (min-width: 1024px) {
+    .reasons {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+      column-gap: var(--space-8);
+      row-gap: var(--space-10);
+    }
+
+    .reason {
+      /* 3 items per row: (full width − 2 gaps) ÷ 3 */
+      width: calc((100% - 2 * var(--space-8)) / 3);
+    }
+
+    .cta {
+      display: flex;
+      justify-content: center;
+      margin-block-start: var(--space-12);
+    }
+  }
+</style>
