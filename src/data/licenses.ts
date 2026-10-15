@@ -2,10 +2,10 @@
    Licenses & accreditations
    Order = RTL reading order (first appears top-right)
    ============================================== */
-import socpaLogo from '../assets/socpa.svg';
-import mocLogo from '../assets/moc.svg';
-import zatcaLogo from '../assets/zatca.svg';
-import sreLogo from '../assets/sre.svg';
+import socpaLogo from '../assets/logos/socpa.svg';
+import mocLogo from '../assets/logos/moc.svg';
+import zatcaLogo from '../assets/logos/zatca.svg';
+import sreLogo from '../assets/logos/sre.svg';
 
 export const licenses = [
   {
