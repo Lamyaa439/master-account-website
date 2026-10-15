@@ -1,0 +1,131 @@
+---
+/* ==============================================
+   Process: 4-step timeline
+   Mobile: vertical · Desktop: horizontal (step 1 on the right)
+   ============================================== */
+import SectionTitle from './SectionTitle.astro';
+
+const steps = [
+  { title: 'تواصل معك', description: 'عبر واتساب أو نموذج التواصل' },
+  { title: 'تقييم وعرض سعر', description: 'نفهم متطلباتك ونقدّم عرضاً واضحاً خلال يوم عمل' },
+  { title: 'التنفيذ', description: 'الشريك المؤسس يشرف على فريق العمل المنفّذ لكل عملية مراجعة' },
+  { title: 'التسليم', description: 'تستلم مخرجاتك في الموعد المتفق عليه مع متابعة ما بعد التسليم' },
+];
+---
+
+<section id="process" class="section" aria-labelledby="process-title">
+  <div class="container">
+    <SectionTitle id="process-title" title="كيف نعمل" />
+
+    <ol class="steps">
+      {steps.map((step, index) => (
+        <li class="step">
+          <span class="step-number" aria-hidden="true">{index + 1}</span>
+          <div class="step-text">
+            <h3 class="step-title">{step.title}</h3>
+            <p class="step-description">{step.description}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .steps {
+    --circle-size: 44px;
+    --line-width: 2px;
+    --steps-gap: var(--space-6);
+
+    list-style: none;
+  }
+
+  /* ---------- Mobile: vertical timeline ---------- */
+  .step {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--circle-size) 1fr;
+    column-gap: var(--space-4);
+    padding-block-end: var(--space-8);
+  }
+
+  .step:last-child {
+    padding-block-end: 0;
+  }
+
+  /* Vertical line from the bottom of this circle to the top of the next one */
+  .step:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: calc((var(--circle-size) - var(--line-width)) / 2);
+    top: var(--circle-size);
+    bottom: 0;
+    width: var(--line-width);
+    background-color: var(--color-accent);
+  }
+
+  .step-number {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: var(--circle-size);
+    height: var(--circle-size);
+    font-size: var(--text-body);
+    font-weight: 700;
+    color: var(--color-text-strong);
+    background-color: var(--color-bg-alt);
+    border: var(--line-width) solid var(--color-accent);
+    border-radius: var(--radius-full);
+  }
+
+  .step-text {
+    /* Align the title with the middle of the circle */
+    padding-block-start: calc((var(--circle-size) - var(--leading-h4)) / 2);
+  }
+
+  .step-title {
+    font-size: var(--text-h4);
+    line-height: var(--leading-h4);
+    font-weight: 700;
+    color: var(--color-text-strong);
+  }
+
+  .step-description {
+    margin-block-start: var(--space-2);
+    font-size: var(--text-body-sm);
+    line-height: var(--leading-body-sm);
+    color: var(--color-text-secondary);
+  }
+
+  /* ---------- Desktop: horizontal timeline ---------- */
+  @media (min-width: 1024px) {
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--steps-gap);
+    }
+
+    .step {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      row-gap: var(--space-5);
+      padding-block-end: 0;
+      text-align: center;
+    }
+
+    /* Horizontal line from the center of this circle to the center of the next one */
+    .step:not(:last-child)::before {
+      inset-inline-start: 50%;
+      top: calc((var(--circle-size) - var(--line-width)) / 2);
+      bottom: auto;
+      width: calc(100% + var(--steps-gap));
+      height: var(--line-width);
+    }
+
+    .step-text {
+      max-width: 28ch;
+      padding-block-start: 0;
+    }
+  }
+</style>
