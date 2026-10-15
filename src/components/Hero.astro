@@ -2,9 +2,8 @@
 /* ==============================================
    Hero: headline, trust badge, stats, main CTAs
    ============================================== */
-import WhatsappIcon from '@phosphor-icons/core/assets/regular/whatsapp-logo.svg';
-import { whatsappLink } from '../data/contact';
 
+import WhatsAppButton from './WhatsAppButton.astro';
 // Order = RTL reading order (first item appears on the right)
 const stats = [
   { prefix: '+', value: '50', label: 'عميلاً' },
@@ -12,7 +11,6 @@ const stats = [
   { prefix: '+', value: '5', label: 'قطاعات حيوية' },
 ];
 
-const whatsappUrl = whatsappLink('السلام عليكم، اتواصل معكم من الموقع وأبي أطلب عرض سعر');
 ---
 
 <!-- ============
@@ -54,18 +52,11 @@ const whatsappUrl = whatsappLink('السلام عليكم، اتواصل معك�
 
     <!-- CTAs -->
     <div id="hero-ctas" class="ctas">
-      <a
-        class="btn btn-whatsapp"
-        href={whatsappUrl}
-        target="_blank"
-        rel="noopener"
-        data-event="whatsapp_click"
-        data-location="hero"
-      >
-        <span class="icon"><WhatsappIcon width={22} height={22} aria-hidden="true" /></span>
-        <span>اطلب عرض سعر عبر واتساب</span>
-      </a>
-
+      <WhatsAppButton
+      label="اطلب عرض سعر عبر واتساب"
+      message="السلام عليكم، اتواصل معكم من الموقع وأبي أطلب عرض سعر"
+      location="hero"
+      />
       <a class="btn btn-ghost" href="/#services">تعرّف على خدماتنا</a>
     </div>
   </div>
@@ -227,12 +218,6 @@ const whatsappUrl = whatsappLink('السلام عليكم، اتواصل معك�
     transition: background-color 0.2s ease, transform 0.2s ease;
   }
 
-  .btn-whatsapp {
-    color: var(--color-whatsapp-fg);
-    background-color: var(--color-whatsapp-bg);
-    box-shadow: 0 8px 24px color-mix(in srgb, var(--color-whatsapp-bg) 30%, transparent);
-  }
-
   .btn-ghost {
     color: var(--color-text-on-inverse-muted);
     border: 1px solid var(--color-border-inverse);
@@ -263,11 +248,6 @@ const whatsappUrl = whatsappLink('السلام عليكم، اتواصل معك�
 
   /* Hover states: mouse devices only */
   @media (hover: hover) {
-    .btn-whatsapp:hover {
-      background-color: var(--color-whatsapp-bg-hover);
-      transform: translateY(-1px);
-    }
-
     .btn-ghost:hover {
       color: var(--color-text-on-inverse);
       border-color: var(--color-accent);
