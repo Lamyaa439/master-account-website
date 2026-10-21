@@ -99,6 +99,17 @@ Every section follows the same pattern:
 | الأسئلة الشائعة | `faq` | `faq-title` |
 | تواصل معنا | `contact` | `contact-title` |
 
+## Shared components
+
+Reuse these instead of re-creating the same markup/styles:
+
+| Component | Use for | Example |
+|---|---|---|
+| `SectionTitle.astro` | Every section heading + bronze underline | `<SectionTitle id="faq-title" title="الأسئلة الشائعة" />` |
+| `WhatsAppButton.astro` | Any green WhatsApp CTA | `<WhatsAppButton label="..." message="..." location="faq" />` |
+
+`location` is sent to Google Analytics to compare which button gets the most clicks.
+
 ## Service card behavior
 
 - **Mobile / tablet:** opens WhatsApp with a pre-filled message for that service
