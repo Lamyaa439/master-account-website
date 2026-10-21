@@ -12,9 +12,16 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/netlify": "^8.2.10",
     "@astrojs/sitemap": "^3.7.4",
     "@fontsource/cairo": "^5.3.0",
     "@phosphor-icons/core": "^2.1.1",
-    "astro": "^7.3.8"
+    "astro": "^7.3.8",
+    "nodemailer": "^10.1.7",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@types/nodemailer": "^8.0.2",
+    "@types/qrcode": "^1.5.6"
   }
 }
