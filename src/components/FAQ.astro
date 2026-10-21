@@ -1,0 +1,137 @@
+---
+/* ==============================================
+   FAQ: native accordion (<details>) + WhatsApp CTA
+   Works without JavaScript
+   ============================================== */
+import SectionTitle from './SectionTitle.astro';
+import WhatsAppButton from './WhatsAppButton.astro';
+import { faq } from '../data/faq';
+import CaretDownIcon from '@phosphor-icons/core/assets/regular/caret-down.svg';
+---
+
+<section id="faq" class="section" aria-labelledby="faq-title">
+  <div class="container">
+    <div class="faq-column">
+      <SectionTitle id="faq-title" title="الأسئلة الشائعة" />
+
+      <div class="faq-list">
+        {faq.map((item, index) => (
+          <details class="faq-item" name="faq" open={index === 0}>
+            <summary class="question">
+              <span>{item.question}</span>
+              <span class="caret"><CaretDownIcon width={20} height={20} aria-hidden="true" /></span>
+            </summary>
+            <p class="answer">{item.answer}</p>
+          </details>
+        ))}
+      </div>
+
+      <div class="cta">
+        <p class="cta-text">ما لقيت جوابك؟</p>
+        <WhatsAppButton
+          label="اسألنا مباشرة عبر واتساب"
+          message="مرحباً، تواصلت معكم من الموقع وعندي سؤال"
+          location="faq"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-column {
+    max-width: 800px;
+    margin-inline: auto;
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  /* ---------- Item ---------- */
+  .faq-item {
+    background-color: var(--color-bg-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    transition: background-color 0.2s ease;
+  }
+
+  .faq-item[open] {
+    background-color: var(--color-bg-page);
+  }
+
+  /* ---------- Question (the clickable row) ---------- */
+  .question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: 56px;
+    padding: var(--space-4) var(--space-5);
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+    font-weight: 600;
+    color: var(--color-text-strong);
+    cursor: pointer;
+    list-style: none; /* Hide the default triangle */
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Hide the default triangle in Safari */
+  .question::-webkit-details-marker {
+    display: none;
+  }
+
+  .caret {
+    flex-shrink: 0;
+    display: inline-flex;
+    color: var(--color-accent);
+    transition: transform 0.2s ease;
+  }
+
+  .faq-item[open] .caret {
+    transform: rotate(180deg);
+  }
+
+  /* ---------- Answer ---------- */
+  .answer {
+    padding: 0 var(--space-5) var(--space-5);
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+    color: var(--color-text-secondary);
+  }
+
+  /* ---------- CTA ---------- */
+  .cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    margin-block-start: var(--space-10);
+    padding-block-start: var(--space-8);
+    border-block-start: 1px solid var(--color-border);
+    text-align: center;
+  }
+
+  .cta-text {
+    color: var(--color-text-secondary);
+  }
+
+  .cta :global(.whatsapp-btn) {
+    width: 100%;
+  }
+
+  @media (min-width: 1024px) {
+    .cta :global(.whatsapp-btn) {
+      width: auto;
+    }
+  }
+
+  @media (hover: hover) {
+    .question:hover {
+      color: var(--color-text-accent);
+    }
+  }
+</style>
