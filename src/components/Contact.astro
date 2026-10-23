@@ -1,0 +1,847 @@
+---
+/* ==============================================
+   Contact: channels, address/map, and request form
+   Mobile: channels → map → form
+   Desktop: form (right) | channels + map (left)
+   ============================================== */
+import QRCode from 'qrcode';
+import SectionTitle from './SectionTitle.astro';
+import { services } from '../data/services';
+import {
+  PHONE_DISPLAY, PHONE_TEL, EMAIL, ADDRESS, WORKING_HOURS, RESPONSE_TIME,
+  MAPS_LINK, MAP_EMBED_URL, whatsappLink,
+} from '../data/contact';
+
+import WhatsappIcon from '@phosphor-icons/core/assets/regular/whatsapp-logo.svg';
+import PhoneIcon from '@phosphor-icons/core/assets/regular/phone.svg';
+import EnvelopeIcon from '@phosphor-icons/core/assets/regular/envelope-simple.svg';
+import MapPinIcon from '@phosphor-icons/core/assets/regular/map-pin.svg';
+import ClockIcon from '@phosphor-icons/core/assets/regular/clock.svg';
+import ArrowLeftIcon from '@phosphor-icons/core/assets/regular/arrow-left.svg';
+import CopyIcon from '@phosphor-icons/core/assets/regular/copy.svg';
+import CheckIcon from '@phosphor-icons/core/assets/regular/check.svg';
+
+const whatsappUrl = whatsappLink('السلام عليكم، اتواصل معكم من الموقع وأبي استفسر عن خدمة');
+
+// QR code generated at build time (no external service). Colors must be hex here.
+const qrSvg = await QRCode.toString(whatsappUrl, {
+  type: 'svg',
+  margin: 0,
+  color: { dark: '#2A1F18', light: '#FFFFFF' },
+});
+---
+
+<section id="contact" class="section" aria-labelledby="contact-title">
+  <div class="container">
+    <SectionTitle id="contact-title" title="تواصل معنا" />
+
+    <div class="intro">
+      <p class="intro-text">نحن هنا لخدمتك — اختر القناة الأنسب لك</p>
+      <p class="hours">
+        <span class="icon"><ClockIcon width={20} height={20} aria-hidden="true" /></span>
+        {WORKING_HOURS}
+      </p>
+      <p class="response">{RESPONSE_TIME}</p>
+    </div>
+
+    <div class="contact-grid">
+      <!-- ========== Channels + map ========== -->
+      <div class="channels-area">
+        <ul class="channels">
+          <!-- WhatsApp -->
+          <li>
+            <a class="channel-row" href={whatsappUrl} target="_blank" rel="noopener"
+               data-event="whatsapp_click" data-location="contact">
+              <span class="channel-icon channel-icon--whatsapp"><WhatsappIcon width={22} height={22} aria-hidden="true" /></span>
+              <span class="channel-text">
+                <span class="channel-name">واتساب أعمال</span>
+                <span class="channel-value channel-value--whatsapp" dir="ltr">{PHONE_DISPLAY}</span>
+              </span>
+              <span class="channel-arrow channel-arrow--whatsapp"><ArrowLeftIcon width={20} height={20} aria-hidden="true" /></span>
+            </a>
+
+            <div class="qr desktop-only">
+              <div class="qr-code" set:html={qrSvg} role="img" aria-label="رمز QR لفتح محادثة واتساب" />
+              <p class="qr-caption">امسح الرمز للتواصل عبر واتساب من جوالك</p>
+            </div>
+          </li>
+
+          <!-- Phone -->
+          <li>
+            <!-- Mobile/tablet: tap to call -->
+            <a class="channel-row mobile-only" href={`tel:${PHONE_TEL}`}
+               data-event="phone_click" data-location="contact">
+              <span class="channel-icon"><PhoneIcon width={22} height={22} aria-hidden="true" /></span>
+              <span class="channel-text">
+                <span class="channel-name">اتصال مباشر</span>
+                <span class="channel-value" dir="ltr">{PHONE_DISPLAY}</span>
+              </span>
+              <span class="channel-arrow"><ArrowLeftIcon width={20} height={20} aria-hidden="true" /></span>
+            </a>
+
+            <!-- Desktop: number + copy (computers can't place calls) -->
+            <div class="channel-row desktop-only">
+              <span class="channel-icon"><PhoneIcon width={22} height={22} aria-hidden="true" /></span>
+              <span class="channel-text">
+                <span class="channel-name">اتصال مباشر</span>
+                <span class="copy-wrap">
+                  <span class="channel-value" dir="ltr">{PHONE_DISPLAY}</span>
+                  <button class="copy-button" type="button" data-copy={PHONE_DISPLAY}
+                          data-event="phone_copy" aria-label={`نسخ رقم الجوال ${PHONE_DISPLAY}`}>
+                    <span class="icon icon-copy"><CopyIcon width={18} height={18} aria-hidden="true" /></span>
+                    <span class="icon icon-check"><CheckIcon width={18} height={18} aria-hidden="true" /></span>
+                  </button>
+                  <span class="copy-status" role="status"></span>
+                </span>
+              </span>
+            </div>
+          </li>
+
+          <!-- Email -->
+          <li>
+            <a class="channel-row" href={`mailto:${EMAIL}`} data-event="email_click" data-location="contact">
+              <span class="channel-icon"><EnvelopeIcon width={22} height={22} aria-hidden="true" /></span>
+              <span class="channel-text">
+                <span class="channel-name">البريد الإلكتروني</span>
+                <span class="channel-value" dir="ltr">{EMAIL}</span>
+              </span>
+              <span class="channel-arrow"><ArrowLeftIcon width={20} height={20} aria-hidden="true" /></span>
+            </a>
+          </li>
+        </ul>
+
+        <!-- Address + map -->
+        <a class="address" href={MAPS_LINK} target="_blank" rel="noopener" data-event="map_click">
+          <span class="icon"><MapPinIcon width={20} height={20} aria-hidden="true" /></span>
+          {ADDRESS}
+        </a>
+        <iframe
+          class="map"
+          src={MAP_EMBED_URL}
+          title="موقع مقر شركة الحساب الرئيسي على الخريطة"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+
+      <!-- ========== Form ========== -->
+       
+      <div class="form-area">
+        <p class="from-divider"> أو تواصل عبر النموذج</p>
+        <form id="contact-form" class="form" action="/api/contact" method="post" novalidate>
+          <h3 class="form-title">أرسل طلبك</h3>
+
+          <div class="fields">
+            <div class="field">
+                <label for="contact-name">الاسم الكامل <span aria-hidden="true">*</span></label>
+                <input id="contact-name" name="name" type="text" required maxlength="100"
+                    autocomplete="name" placeholder="الاسم الكامل" 
+                    aria-describedby="contact-name-error" />
+                <p class="field-error" id="contact-name-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="contact-company">اسم المنشأة <span aria-hidden="true">*</span></label>
+              <input id="contact-company" name="company" type="text" required maxlength="150"
+                     autocomplete="organization" placeholder="اسم المنشأة"
+                     aria-describedby="contact-company-error" />
+              <p class="field-error" id="contact-company-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="contact-service">نوع الخدمة المطلوبة <span aria-hidden="true">*</span></label>
+              <select id="contact-service" name="service" required
+                      aria-describedby="contact-service-error" >
+                <option value="" disabled selected>اختر نوع الخدمة</option>
+                {services.map((service) => <option value={service.title}>{service.title}</option>)}
+              </select>
+              <p class="field-error" id="contact-service-error"></p>
+            </div>
+
+            <div class="field">
+                <label for="contact-phone">رقم الجوال <span aria-hidden="true">*</span></label>
+                <input id="contact-phone" name="phone" type="tel" required inputmode="numeric"
+                    pattern="05[0-9]{8}" maxlength="10" autocomplete="tel" dir="ltr"
+                    placeholder="05xxxxxxxx" aria-describedby="contact-phone-error" />
+                <p class="field-error" id="contact-phone-error"></p>
+            </div>
+
+            <div class="field field--full">
+                <label for="contact-email">البريد الإلكتروني</label>
+                <input id="contact-email" name="email" type="email" autocomplete="email" dir="ltr"
+                    pattern="[^@\s]+@[^@\s]+\.[^@\s]+" placeholder="email@domain.com"
+                    aria-describedby="contact-email-error" />
+                <p class="field-error" id="contact-email-error"></p>
+            </div>
+
+            <div class="field field--full">
+              <label for="contact-details">تفاصيل الطلب</label>
+              <textarea id="contact-details" name="details" rows="4" maxlength="2000"
+                        placeholder="يرجى كتابة تفاصيل الخدمة المطلوبة هنا..."></textarea>
+            </div>
+          </div>
+
+          <!-- Spam trap: hidden from people, bots fill it -->
+          <div class="honeypot" aria-hidden="true">
+            <label for="contact-website">Website</label>
+            <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <p class="privacy">
+            تُستخدم بياناتك للرد على استفسارك فقط، ولا تُشارك مع أي جهة أخرى. نلتزم بحماية خصوصيتك
+            وفقاً لنظام حماية البيانات الشخصية.
+          </p>
+
+          <button class="submit" type="submit">إرسال الطلب</button>
+          <p id="form-status" class="form-status" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+    <!-- ========== Success dialog (opens after a successful submit) ========== -->
+  <dialog id="success-dialog" class="success-dialog" aria-labelledby="success-title">
+    <div class="dialog-body">
+      <span class="dialog-icon"><CheckIcon width={32} height={32} aria-hidden="true" /></span>
+      <h3 id="success-title" class="dialog-title">تم إرسال طلبك بنجاح</h3>
+      <p class="dialog-text">شكراً لتواصلك معنا. {RESPONSE_TIME}.</p>
+      <button class="dialog-button" type="button" data-close-dialog autofocus>حسناً</button>
+    </div>
+  </dialog>
+
+</section>
+
+
+<!-- ============
+      CSS
+============== -->
+
+<style>
+  .icon {
+    display: inline-flex;
+  }
+
+  /* ---------- Intro ---------- */
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-block-end: var(--space-8);
+  }
+
+  .intro-text,
+  .response {
+    font-size: var(--text-small);
+    line-height: var(--leading-small);
+    color: var(--color-text-secondary);
+  }
+
+  .hours {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-small);
+    font-weight: 600;
+    color: var(--color-text-strong);
+  }
+
+  .hours .icon {
+    color: var(--color-accent);
+  }
+
+  /* ---------- Layout ---------- */
+  .contact-grid {
+    display: grid;
+    grid-template-areas:
+      'channels'
+      'form';
+    gap: var(--space-10);
+  }
+
+  .channels-area { grid-area: channels; }
+  .form-area { grid-area: form; }
+
+  /* ---------- Channels ---------- */
+  .channels {
+    list-style: none;
+    background-color: var(--color-bg-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+
+  .channels li + li {
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .channel-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-height: 72px;
+    padding: var(--space-3) var(--space-4);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a.channel-row:active {
+    background-color: var(--color-bg-alt);
+  }
+
+  .channel-icon {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: var(--color-accent);
+    background-color: var(--color-bg-alt);
+    border-radius: var(--radius-md);
+  }
+
+  .channel-icon--whatsapp {
+    color: var(--color-whatsapp-text);
+    background-color: color-mix(in srgb, var(--color-whatsapp-bg) 15%, transparent);
+  }
+
+  .channel-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .channel-name {
+    font-size: var(--text-h4);
+    line-height: var(--leading-h4);
+    font-weight: 700;
+    color: var(--color-text-strong);
+  }
+
+  .channel-value {
+    font-size: var(--text-body);
+    font-weight: 500;
+    color: var(--color-text-strong);
+    text-align: right; /* LRT numbers still align right in the RTL layout */
+  }
+
+  .channel-value--whatsapp,
+  .channel-arrow--whatsapp {
+    color: var(--color-whatsapp-text);
+  }
+
+  .channel-arrow {
+    flex-shrink: 0;
+    display: inline-flex;
+    color: var(--color-accent);
+  }
+
+  /* ---------- QR (desktop) ---------- */
+  .qr {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0 var(--space-4) var(--space-5);
+  }
+
+  .qr-code {
+    width: 120px;
+    height: 120px;
+  }
+
+  .qr-code :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+
+  .qr-caption {
+    font-size: var(--text-micro);
+    line-height: var(--leading-micro);
+    color: var(--color-text-secondary);
+  }
+
+  /* ---------- Copy button (desktop phone) ---------- */
+  .copy-wrap {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .copy-button {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    color: var(--color-accent);
+    background-color: var(--color-bg-alt);
+    border-radius: var(--radius-md);
+  }
+
+  .icon-check,
+  .copy-button.is-copied .icon-copy { display: none; }
+  .copy-button.is-copied .icon-check { display: inline-flex; }
+
+  .copy-button.is-copied {
+    color: var(--color-text-on-inverse);
+    background-color: var(--color-accent);
+  }
+
+  .copy-status {
+    font-size: var(--text-micro);
+    color: var(--color-text-accent);
+  }
+
+  /* ---------- Address + map ---------- */
+  .address {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-block: var(--space-6) var(--space-3);
+    font-size: var(--text-small);
+    font-weight: 500;
+    color: var(--color-text-strong);
+  }
+
+  .address .icon {
+    color: var(--color-accent);
+  }
+
+  .map {
+    display: block;
+    width: 100%;
+    height: 200px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+
+  /* ---------- Form ---------- */
+
+  /* Mobile only: separates the channels from the form */
+  .form-divider {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-block-end: var(--space-6);
+    font-size: var(--text-micro);
+    color: var(--color-text-secondary);
+  }
+
+  .form-divider::before,
+  .form-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background-color: var(--color-border);
+  }
+
+  .form {
+    padding: var(--space-6) var(--space-5);
+    background-color: var(--color-bg-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+
+  .form-title {
+    margin-block-end: var(--space-6);
+    font-size: var(--text-h4);
+    line-height: var(--leading-h4);
+    font-weight: 700;
+    color: var(--color-text-strong);
+  }
+
+  .fields {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  label {
+    font-size: var(--text-small);
+    line-height: var(--leading-small);
+    font-weight: 500;
+    color: var(--color-text-accent);
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-height: 52px;
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--text-body); /* 16px prevents iPhone auto-zoom */
+    color: var(--color-text-strong);
+    background-color: var(--color-bg-page);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  /* Replace the browser's arrow with our own so it looks the same everywhere */
+  select {
+    appearance: none;
+    padding-inline-end: var(--space-12); /* Room for the arrow (left side in RTL) */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath fill='none' stroke='%236B5F52' stroke-linecap='round' stroke-linejoin='round' stroke-width='16' d='M208 96l-80 80-80-80'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left var(--space-4) center;
+    background-size: 18px;
+    cursor: pointer;
+  }
+
+  /* Placeholder color until a service is chosen */
+  select:invalid {
+    color: var(--color-text-secondary);
+  }
+
+  input[dir='ltr'] {
+    text-align: right; /* Keep LTR values aligned with the RTL layout */
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-text-secondary);
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+    border: 2px solid var(--color-focus);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-focus) 20%, transparent);
+  }
+
+    /* ---------- Validation errors ---------- */
+  .field-error {
+    font-size: var(--text-micro);
+    line-height: var(--leading-micro);
+    font-weight: 500;
+    color: var(--color-error);
+  }
+
+  /* No empty gap under valid fields */
+  .field-error:empty {
+    display: none;
+  }
+
+  [aria-invalid='true'],
+  [aria-invalid='true']:focus-visible {
+    border-color: var(--color-error);
+  }
+
+  [aria-invalid='true']:focus-visible {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-error) 20%, transparent);
+  }
+
+  .honeypot {
+    position: absolute;
+    inset-inline-start: -9999px;
+  }
+
+  .privacy {
+    margin-block: var(--space-5);
+    font-size: var(--text-micro);
+    line-height: var(--leading-micro);
+    color: var(--color-text-secondary);
+  }
+
+  .submit {
+    width: 100%;
+    min-height: 56px;
+    font-size: var(--text-body);
+    font-weight: 700;
+    color: var(--color-btn-primary-text);
+    background-color: var(--color-btn-primary-bg);
+    border-radius: var(--radius-full);
+    transition: background-color 0.2s ease;
+  }
+
+  .submit:disabled {
+    opacity: 0.7;
+    cursor: wait;
+  }
+
+  .form-status {
+    margin-block-start: var(--space-4);
+    font-size: var(--text-small);
+    font-weight: 600;
+  }
+
+  .form-status[data-state='success'] { color: var(--color-whatsapp-text); }
+  .form-status[data-state='error'] { color: var(--color-error); }
+
+    /* ---------- Success dialog ---------- */
+  .success-dialog {
+    margin: auto; /* Our reset removes the browser's default centering */
+    width: min(400px, calc(100% - 2 * var(--page-gutter)));
+    padding: 0;
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-surface);
+    border: none;
+    border-radius: var(--radius-lg);
+  }
+
+  .success-dialog[open] {
+    animation: dialog-in 0.25s ease-out;
+  }
+
+  /* Dark overlay behind the dialog.
+     Hard-coded (--espresso-900 at 60%) because some browsers don't pass variables to ::backdrop */
+  .success-dialog::backdrop {
+    background-color: rgb(42 31 24 / 0.6);
+  }
+
+  .dialog-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-8) var(--space-6);
+    text-align: center;
+  }
+
+  .dialog-icon {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin-block-end: var(--space-2);
+    color: var(--color-whatsapp-text);
+    background-color: color-mix(in srgb, var(--color-whatsapp-bg) 15%, transparent);
+    border-radius: var(--radius-full);
+  }
+
+  .dialog-title {
+    font-size: var(--text-h3);
+    line-height: var(--leading-h3);
+    font-weight: 700;
+    color: var(--color-text-strong);
+  }
+
+  .dialog-text {
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+    color: var(--color-text-secondary);
+  }
+
+  .dialog-button {
+    width: 100%;
+    min-height: 52px;
+    margin-block-start: var(--space-4);
+    font-size: var(--text-body);
+    font-weight: 700;
+    color: var(--color-btn-primary-text);
+    background-color: var(--color-btn-primary-bg);
+    border-radius: var(--radius-full);
+    transition: background-color 0.2s ease;
+  }
+
+  @keyframes dialog-in {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* Stop the page behind from scrolling while the dialog is open */
+  :global(body:has(.success-dialog[open])) {
+    overflow: hidden;
+  }
+
+  /* ---------- Desktop ---------- */
+  @media (min-width: 1024px) {
+    .form-divider {
+        display: none; /* Side-by-side layout doesn't need it */
+    }
+
+    .contact-grid {
+      grid-template-columns: 1.4fr 1fr;
+      grid-template-areas: 'form channels'; /* Form on the right (RTL) */
+      gap: var(--space-16);
+      align-items: start;
+    }
+
+    .form {
+      padding: var(--space-8);
+    }
+
+    .fields {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .field--full {
+      grid-column: 1 / -1;
+    }
+
+    .submit {
+      width: auto;
+      padding-inline: var(--space-16);
+    }
+
+    .map {
+      height: 220px;
+    }
+  }
+
+  @media (hover: hover) {
+    a.channel-row:hover,
+    .address:hover {
+      color: var(--color-text-accent);
+    }
+
+    .submit:hover:not(:disabled) {
+      background-color: var(--color-btn-primary-hover);
+    }
+
+    .dialog-button:hover {
+        background-color: var(--color-btn-primary-hover);
+    }
+  }
+
+  /* Mobile/tablet vs desktop-with-mouse variants.
+    Must stay last so it overrides .channel-row's display */
+  .desktop-only { display: none; }
+
+  @media (min-width: 1024px) and (hover: hover) {
+    .desktop-only { display: flex; }
+    .mobile-only { display: none; }
+  }
+</style>
+
+
+<!-- ================
+    TypeScript
+ ================ -->
+
+<script>
+  import '../scripts/copy';
+
+  type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+
+  // Error messages per field (keyed by the field's name attribute)
+  // 'check' adds rules the browser can't test on its own.
+  const messages: Record<string, { required?: string; invalid?: string; check?: (value: string) => boolean }> = {
+    name: { 
+        required: 'يرجى كتابة الاسم الكامل',
+        invalid: 'يرجى كتابةالاسم الأول واسم العائلة بالحروف فقط',
+        // letters only (any language), and at least two worlds of 2 letters
+        check: (value) =>
+        /^[\p{L}\s'.-]+$/u.test(value) &&
+        value.split(/\s+/).filter((word) => word.length >= 2).length >= 2,
+    },
+    company: { 
+        required: 'يرجى كتابة اسم المنشأة',
+        invalid: 'يرجى كتابة اسم منشأة صحيح',
+        // At least two letters (numbers are allowed, e.g. "مؤسسة 2030")
+        check: (value) => (value.match(/\p{L}/gu) ?? []).length >= 2,
+
+     },
+    service: { required: 'يرجى اختيار نوع الخدمة' },
+    phone: {
+      required: 'يرجى كتابة رقم الجوال',
+      invalid: 'رقم الجوال يجب أن يبدأ بـ 05 ويتكون من 10 أرقام',
+    },
+    email: { invalid: 'يرجى كتابة بريد إلكتروني صحيح، مثل name@company.com' },
+  };
+
+  const form = document.querySelector<HTMLFormElement>('#contact-form');
+  const status = document.querySelector<HTMLElement>('#form-status');
+  const submit = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const dialog = document.querySelector<HTMLDialogElement>('#success-dialog');
+
+  // Close with the "حسناً" button (Esc works on its own)
+  dialog?.querySelector('[data-close-dialog]')?.addEventListener('click', () => dialog.close());
+
+  // Close when clicking the dark area outside the box
+  dialog?.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  if (form && status && submit) {
+    const fields = Array.from(form.querySelectorAll<Field>('input, select, textarea'))
+      .filter((field) => field.name in messages);
+
+    // Convert Arabic digits (٠٥٥...) to English (055...) as the visitor types
+    const phone = form.querySelector<HTMLInputElement>('#contact-phone');
+    phone?.addEventListener('input', () => {
+      phone.value = phone.value.replace(/[٠-٩]/g, (digit) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)));
+    });
+
+    // Returns the message to show, or '' when the field is fine
+    const getError = (field: Field) => {
+      const message = messages[field.name];
+      const value = field.value.trim();
+
+      if (value === '') return field.required ? message.required ?? '' : '';
+
+      const passesCheck = message.check ? message.check(value) : true;
+      if (!field.validity.valid || !passesCheck) return message.invalid ?? '';
+
+      return '';
+    };
+
+    // Shows or clears the message under the field, and marks the field red
+    const validate = (field: Field) => {
+      const error = getError(field);
+      const errorElement = document.getElementById(`${field.id}-error`);
+      if (errorElement) errorElement.textContent = error;
+
+      if (error) field.setAttribute('aria-invalid', 'true');
+      else field.removeAttribute('aria-invalid');
+
+      return error === '';
+    };
+
+    fields.forEach((field) => {
+      // Check when the visitor leaves the field
+      field.addEventListener('blur', () => validate(field));
+
+      // Once a field is red, re-check on every keystroke so the error clears as soon as it's fixed
+      field.addEventListener('input', () => {
+        if (field.hasAttribute('aria-invalid')) validate(field);
+      });
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      // Check every field (not just the first) so all errors show at once
+      const invalidFields = fields.filter((field) => !validate(field));
+      if (invalidFields.length > 0) {
+        status.dataset.state = 'error';
+        status.textContent = 'يرجى تصحيح الحقول المحددة باللون الأحمر.';
+        invalidFields[0].focus();
+        return;
+      }
+
+      submit.disabled = true;
+      submit.textContent = 'جارٍ الإرسال...';
+      status.textContent = '';
+      status.dataset.state = '';
+
+      try {
+        const response = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+        const result = await response.json();
+        if (!response.ok || !result.ok) throw new Error(result.error);
+
+        form.reset();
+        dialog?.showModal();
+
+        // Google Analytics: counts only real, successful submissions (set up later)
+        const w = window as Window & { gtag?: (...args: unknown[]) => void };
+        w.gtag?.('event', 'generate_lead', { method: 'contact_form' });
+      } catch (error) {
+        status.dataset.state = 'error';
+        status.textContent =
+          error instanceof Error && error.message
+            ? error.message
+            : 'تعذّر الإرسال، حاول مرة أخرى أو تواصل معنا عبر واتساب.';
+      } finally {
+        submit.disabled = false;
+        submit.textContent = 'إرسال الطلب';
+      }
+    });
+  }
+</script>

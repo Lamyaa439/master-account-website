@@ -9,7 +9,8 @@ import netlify from '@astrojs/netlify';
 export default defineConfig({
   site: 'https://masteraccount.co',
   integrations: [sitemap()],
-  adapter: netlify(),
+  // Skip local Edge Functions emulation (we don't use them; avoids a Deno error in dev)
+  adapter: netlify({ devFeatures: { edgeFunctions: false } }),
   env: {
     schema: {
       SMTP_HOST: envField.string({ context: 'server', access: 'secret' }),

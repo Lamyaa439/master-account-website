@@ -20,6 +20,7 @@ Design tokens: colors, typography, spacing
     --whatsapp-900: #075E54;
     --white-alpha-8: rgba(255, 255, 255, 0.08);
     --white-alpha-12: rgba(255, 255, 255, 0.12);
+    --red-600: #B42318;
 
 
     /* Semantic tokens: components use */
@@ -39,7 +40,8 @@ Design tokens: colors, typography, spacing
     --color-text-accent: var(--bronze-700);       /* Bronze text on light backgrounds (quote, form labels) */
     --color-text-on-inverse: var(--white);        /* Text on dark backgrounds */
     --color-text-on-inverse-muted: var(--bronze-300); /* Secondary text on dark backgrounds */
-
+    --color-error: var(--red-600);
+    
     /* Accent & lines */
     --color-accent: var(--bronze-500);   /* Icons, title underlines, stat numbers, timeline */
     --color-border: var(--beige-300);    /* Card and field borders, dividers */
@@ -88,6 +90,7 @@ Design tokens: colors, typography, spacing
     --space-8: 32px;
     --space-10: 40px;
     --space-12: 48px;
+    --space-16: 64px;
     --space-24: 96px;
 
     /* --- Corner radius --- */
