@@ -215,3 +215,4 @@ Fixed bottom bar with three buttons: form, WhatsApp, call. Hidden on desktop (â‰
 - [ ] Connect the domain to Netlify without touching the email (MX) records
 - [ ] Verify Google Analytics key events (form submit, WhatsApp click, phone click)
 - [ ] Remove `<meta name="robots" content="noindex, nofollow">` from `Layout.astro`
+- [ ] Test share preview after deploy (opengraph.xyz, LinkedIn Post Inspector, WhatsApp)
