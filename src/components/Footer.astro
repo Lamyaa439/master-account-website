@@ -1,0 +1,339 @@
+---
+/* ==============================================
+   Footer: brand + socials, quick links, contact, legal info, credits
+   Mobile: stacked · Tablet: 2 columns · Desktop: 4 columns
+   ============================================== */
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.svg'
+import {
+  PHONE_DISPLAY, PHONE_TEL, EMAIL, ADDRESS, MAPS_LINK, WORKING_HOURS,
+  COMMERCIAL_REGISTRATION, VAT_NUMBER, SOCIAL_LINKS,
+} from '../data/contact';
+
+import LinkedinIcon from '@phosphor-icons/core/assets/regular/linkedin-logo.svg';
+import InstagramIcon from '@phosphor-icons/core/assets/regular/instagram-logo.svg';
+import FacebookIcon from '@phosphor-icons/core/assets/regular/facebook-logo.svg';
+import PhoneIcon from '@phosphor-icons/core/assets/regular/phone.svg';
+import EnvelopeIcon from '@phosphor-icons/core/assets/regular/envelope-simple.svg';
+import MapPinIcon from '@phosphor-icons/core/assets/regular/map-pin.svg';
+import ClockIcon from '@phosphor-icons/core/assets/regular/clock.svg';
+
+const socialIcons = { LinkedIn: LinkedinIcon, Instagram: InstagramIcon, Facebook: FacebookIcon };
+const socials = SOCIAL_LINKS.filter((social) => social.url);
+
+// Must match the section ids used in the header
+const quickLinks = [
+  { label: 'من نحن', href: '/#about' },
+  { label: 'خدماتنا', href: '/#services' },
+  { label: 'القطاعات', href: '/#sectors' },
+  { label: 'التراخيص', href: '/#licenses' },
+  { label: 'الأسئلة الشائعة', href: '/#faq' },
+  { label: 'تواصل معنا', href: '/#contact' },
+];
+
+// Site credit: add your LinkedIn URL (the name shows as plain text until then)
+const CREDIT = { name: ' LAMYAA ', url: 'www.linkedin.com/in/lamyaa-alghaihab' };
+
+// Set when the site is built, so it updates with every new deploy
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <!-- ========== Brand + socials ========== -->
+      <div class="brand">
+        <a class="brand-link" href="/">
+          <span class="logo"><Image src={logo} alt="" width={56} height={56} /></span>
+          <span class="brand-text">
+            <span class="brand-name">شركة الحساب الرئيسي لخدمات المحاسبة</span>
+            <span class="brand-tagline">محاسبون ومراجعون قانونيون</span>
+          </span>
+        </a>
+
+        <ul class="socials">
+          {socials.map((social) => {
+            const Icon = socialIcons[social.name as keyof typeof socialIcons];
+            return (
+              <li>
+                <a class="social-link" href={social.url} target="_blank" rel="noopener"
+                   aria-label={social.name} data-event="social_click" data-location="footer">
+                  <Icon width={22} height={22} aria-hidden="true" />
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+
+      <!-- ========== Quick links ========== -->
+      <nav aria-labelledby="footer-links-title">
+        <h2 id="footer-links-title" class="column-title">روابط سريعة</h2>
+        <ul class="links">
+          {quickLinks.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+        </ul>
+      </nav>
+
+      <!-- ========== Contact ========== -->
+      <div>
+        <h2 class="column-title">تواصل معنا</h2>
+        <ul class="contact-list">
+          <li class="contact-item">
+            <span class="icon"><PhoneIcon width={18} height={18} aria-hidden="true" /></span>
+            <a href={`tel:${PHONE_TEL}`} data-event="phone_click" data-location="footer">
+              <span dir="ltr">{PHONE_DISPLAY}</span>
+            </a>
+          </li>
+          <li class="contact-item">
+            <span class="icon"><EnvelopeIcon width={18} height={18} aria-hidden="true" /></span>
+            <a href={`mailto:${EMAIL}`} data-event="email_click" data-location="footer">
+              <span dir="ltr">{EMAIL}</span>
+            </a>
+          </li>
+          <li class="contact-item">
+            <span class="icon"><MapPinIcon width={18} height={18} aria-hidden="true" /></span>
+            <a href={MAPS_LINK} target="_blank" rel="noopener" data-event="map_click" data-location="footer">
+              {ADDRESS}
+            </a>
+          </li>
+          <li class="contact-item">
+            <span class="icon"><ClockIcon width={18} height={18} aria-hidden="true" /></span>
+            <span>{WORKING_HOURS}</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- ========== Legal info ========== -->
+      <div>
+        <h2 class="column-title">المعلومات النظامية</h2>
+        <dl class="legal">
+          <div>
+            <dt>السجل التجاري</dt>
+            <dd>{COMMERCIAL_REGISTRATION}</dd>
+          </div>
+          <div>
+            <dt>الرقم الضريبي</dt>
+            <dd>{VAT_NUMBER}</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <!-- ========== Bottom bar ========== -->
+    <div class="bottom">
+      <p>© {year} شركة الحساب الرئيسي لخدمات المحاسبة. جميع الحقوق محفوظة.</p>
+      <p class="credit">
+        تصميم وتطوير:
+        {CREDIT.url
+          ? <a href={CREDIT.url} target="_blank" rel="noopener">{CREDIT.name}</a>
+          : CREDIT.name}
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding-block: var(--space-12) calc(var(--space-6) + env(safe-area-inset-bottom));
+    color: var(--color-text-on-inverse-muted);
+    background-color: var(--color-bg-inverse);
+  }
+
+  .footer-grid {
+    display: grid;
+    gap: var(--space-10);
+    padding-block-end: var(--space-10);
+    border-block-end: 1px solid var(--color-border-inverse);
+  }
+
+  ul {
+    list-style: none;
+  }
+
+  /* ---------- Brand ---------- */
+  .brand-link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .logo {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    padding: var(--space-1);
+    background-color: var(--color-bg-surface);
+    border-radius: var(--radius-md);
+  }
+
+  .logo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .brand-name {
+    font-size: var(--text-h4);
+    line-height: var(--leading-h4);
+    font-weight: 700;
+    color: var(--color-text-on-inverse);
+  }
+
+  .brand-tagline {
+    font-size: var(--text-small);
+    line-height: var(--leading-small);
+    color: var(--color-accent);
+  }
+
+  .socials {
+    display: flex;
+    gap: var(--space-3);
+    margin-block-start: var(--space-6);
+  }
+
+  .social-link {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: var(--color-text-on-inverse);
+    background-color: var(--color-bg-inverse-subtle);
+    border: 1px solid var(--color-border-inverse);
+    border-radius: var(--radius-full);
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  /* ---------- Columns ---------- */
+  .column-title {
+    margin-block-end: var(--space-4);
+    font-size: var(--text-small);
+    line-height: var(--leading-small);
+    font-weight: 700;
+    color: var(--color-accent);
+  }
+
+  .links {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Two short columns on mobile */
+    gap: var(--space-3) var(--space-6);
+  }
+
+  .links a {
+    font-size: var(--text-small);
+    line-height: var(--leading-small);
+    transition: color 0.2s ease;
+  }
+
+  .contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    font-size: var(--text-small);
+    line-height: var(--leading-small);
+  }
+
+  .contact-item a {
+    transition: color 0.2s ease;
+  }
+
+  .icon {
+    flex-shrink: 0;
+    display: inline-flex;
+    margin-block-start: 2px; /* Line up with the first line of text */
+    color: var(--color-accent);
+  }
+
+  .legal {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .legal dt {
+    font-size: var(--text-micro);
+    line-height: var(--leading-micro);
+  }
+
+  .legal dd {
+    font-size: var(--text-body);
+    font-weight: 600;
+    color: var(--color-text-on-inverse);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+  }
+
+  /* ---------- Bottom bar ---------- */
+  .bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    padding-block-start: var(--space-6);
+    font-size: var(--text-micro);
+    line-height: var(--leading-micro);
+    text-align: center;
+  }
+
+  .credit a {
+    color: var(--color-text-on-inverse);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.2s ease;
+  }
+
+  /* ---------- Tablet ---------- */
+  @media (min-width: 768px) {
+    .footer-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  /* ---------- Desktop ---------- */
+  @media (min-width: 1024px) {
+    .footer {
+      padding-block-start: var(--space-16);
+    }
+
+    .footer-grid {
+      grid-template-columns: 1.5fr 1fr 1.3fr 1fr;
+      gap: var(--space-12);
+      padding-block-end: var(--space-12);
+    }
+
+    .bottom {
+      flex-direction: row;
+      justify-content: space-between; /* Copyright right, credit left (RTL) */
+    }
+  }
+
+  @media (hover: hover) {
+    .links a:hover,
+    .contact-item a:hover {
+      color: var(--color-text-on-inverse);
+    }
+
+    .social-link:hover {
+      color: var(--color-text-strong);
+      background-color: var(--color-accent);
+      border-color: var(--color-accent);
+    }
+
+    .credit a:hover {
+      color: var(--color-accent);
+    }
+  }
+</style>
