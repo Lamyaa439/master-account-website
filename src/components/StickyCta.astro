@@ -1,0 +1,129 @@
+---
+/* ==============================================
+   Sticky CTA: fixed bottom bar on mobile/tablet
+   Hidden while the hero buttons, contact section, or footer are on screen
+   ============================================== */
+import { PHONE_DISPLAY, PHONE_TEL, whatsappLink } from '../data/contact';
+
+import WhatsappIcon from '@phosphor-icons/core/assets/regular/whatsapp-logo.svg';
+import PhoneIcon from '@phosphor-icons/core/assets/regular/phone.svg';
+import FileTextIcon from '@phosphor-icons/core/assets/regular/file-text.svg';
+---
+
+<aside id="sticky-cta" class="sticky-cta" aria-label="تواصل سريع">
+  <a class="cta cta--outline" href="#contact-form" data-event="form_click" data-location="sticky_bar">
+    <FileTextIcon width={20} height={20} aria-hidden="true" />
+    <span>نموذج تواصل</span>
+  </a>
+
+  <a class="cta cta--whatsapp" href={whatsappLink('مرحباً، تواصلت معكم من الموقع وأبي أطلب عرض سعر')}
+     target="_blank" rel="noopener" data-event="whatsapp_click" data-location="sticky_bar">
+    <WhatsappIcon width={20} height={20} aria-hidden="true" />
+    <span>واتساب</span>
+  </a>
+
+  <a class="cta cta--outline" href={`tel:${PHONE_TEL}`} aria-label={`اتصل بنا على ${PHONE_DISPLAY}`}
+     data-event="phone_click" data-location="sticky_bar">
+    <PhoneIcon width={20} height={20} aria-hidden="true" />
+    <span>اتصل بنا</span>
+  </a>
+</aside>
+
+<style>
+  .sticky-cta {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: 40;
+    display: flex;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--page-gutter) calc(var(--space-3) + env(safe-area-inset-bottom));
+    background-color: var(--color-bg-inverse);
+    border-block-start: 1px solid var(--color-border-inverse);
+
+    /* Hidden state: pushed below the screen and removed from keyboard focus */
+    transform: translateY(100%);
+    visibility: hidden;
+    transition: transform 0.3s ease, visibility 0s linear 0.3s;
+  }
+
+  .sticky-cta.is-visible {
+    transform: translateY(0);
+    visibility: visible;
+    transition: transform 0.3s ease, visibility 0s;
+  }
+
+  /* Three equal buttons; first in the code = right side (RTL) */
+  .cta {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 52px;
+    padding-inline: var(--space-2);
+    font-size: var(--text-small);
+    font-weight: 600;
+    white-space: nowrap;
+    border-radius: var(--radius-md);
+    transition: background-color 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .cta--outline {
+    color: var(--color-text-on-inverse);
+    border: 1px solid var(--color-accent);
+  }
+
+  .cta--outline:active {
+    background-color: var(--color-bg-inverse-subtle);
+  }
+
+  .cta--whatsapp {
+    color: var(--color-whatsapp-fg);
+    background-color: var(--color-whatsapp-bg);
+  }
+
+  .cta--whatsapp:active {
+    background-color: var(--color-whatsapp-bg-hover);
+  }
+
+  /* Very small phones: drop the icons so the labels fit */
+  @media (max-width: 359px) {
+    .cta svg {
+      display: none;
+    }
+  }
+
+  /* Desktop has the WhatsApp button in the header */
+  @media (min-width: 1024px) {
+    .sticky-cta {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('#sticky-cta');
+
+  // Areas where the bar should stay hidden (missing ones are skipped, e.g. on other pages)
+  const hideOver = ['#hero-ctas', '#contact', 'footer']
+    .map((selector) => document.querySelector(selector))
+    .filter((element): element is Element => element !== null);
+
+  if (bar) {
+    const onScreen = new Set<Element>();
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) onScreen.add(entry.target);
+        else onScreen.delete(entry.target);
+      });
+
+      // Show the bar only when none of those areas are visible
+      bar.classList.toggle('is-visible', onScreen.size === 0);
+    });
+
+    hideOver.forEach((element) => observer.observe(element));
+  }
+</script>
