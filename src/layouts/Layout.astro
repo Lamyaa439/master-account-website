@@ -27,6 +27,9 @@ interface Props {
 
 const { title, description, image = '/og-image.jpg' } = Astro.props;
 
+// Google Analytics 4 (Admin → Data streams → Website)
+const GA_ID = 'G-ZL109YY3TC';
+
 // Full URLs (share previews and Google need the domain, not just "/...")
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const imageURL = new URL(image, Astro.site);
@@ -74,6 +77,20 @@ const imageURL = new URL(image, Astro.site);
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <meta name="apple-mobile-web-app-title" content="Master Account" />
         <link rel="manifest" href="/site.webmanifest" />
+
+        <!-- Google Analytics: production only, so local testing doesn't count as visits -->
+        {import.meta.env.PROD && (
+          <>
+            <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>
+            <script is:inline define:vars={{ GA_ID }}>
+              window.dataLayer = window.dataLayer || [];
+              function gtag() { dataLayer.push(arguments); }
+              window.gtag = gtag; // Make it available to analytics.ts and the contact form
+              gtag('js', new Date());
+              gtag('config', GA_ID);
+            </script>
+          </>
+        )}
     </head>
 
     <body>
@@ -81,5 +98,9 @@ const imageURL = new URL(image, Astro.site);
         <slot />
         <Footer />
         <StickyCta />
+
+        <script>
+          import '../scripts/analytics';
+        </script>
     </body>
 </html>
