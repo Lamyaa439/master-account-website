@@ -821,23 +821,30 @@ const qrSvg = await QRCode.toString(whatsappUrl, {
       status.textContent = '';
       status.dataset.state = '';
 
+            // Default message for anything unexpected (server crash, no internet...)
+      let errorMessage = 'تعذّر الإرسال، حاول مرة أخرى أو تواصل معنا عبر واتساب.';
+
       try {
         const response = await fetch(form.action, { method: 'POST', body: new FormData(form) });
-        const result = await response.json();
-        if (!response.ok || !result.ok) throw new Error(result.error);
+
+        // A crashed server may send an empty body, so don't assume it's JSON
+        const result = await response.json().catch(() => null);
+
+        if (!response.ok || !result?.ok) {
+          // Only show the server's message if it sent one (our own Arabic errors)
+          if (result?.error) errorMessage = result.error;
+          throw new Error();
+        }
 
         form.reset();
-        dialog?.showModal();
+        dialog?.showModal(); // The dialog replaces the small text message
 
-        // Google Analytics: counts only real, successful submissions (set up later)
+        // Google Analytics: counts only real, successful submissions
         const w = window as Window & { gtag?: (...args: unknown[]) => void };
         w.gtag?.('event', 'generate_lead', { method: 'contact_form' });
-      } catch (error) {
+      } catch {
         status.dataset.state = 'error';
-        status.textContent =
-          error instanceof Error && error.message
-            ? error.message
-            : 'تعذّر الإرسال، حاول مرة أخرى أو تواصل معنا عبر واتساب.';
+        status.textContent = errorMessage;
       } finally {
         submit.disabled = false;
         submit.textContent = 'إرسال الطلب';
