@@ -217,3 +217,4 @@ Fixed bottom bar with three buttons: form, WhatsApp, call. Hidden on desktop (â‰
 - [ ] Verify Google Analytics key events (form submit, WhatsApp click, phone click)
 - [ ] Remove `<meta name="robots" content="noindex, nofollow">` from `Layout.astro`
 - [ ] Test share preview after deploy (opengraph.xyz, LinkedIn Post Inspector, WhatsApp)
+- [ ] GA: star `generate_lead`, `whatsapp_click`, `phone_click` as key events (Events â†’ Recent events)
