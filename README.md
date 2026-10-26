@@ -193,6 +193,7 @@ Fixed bottom bar with three buttons: form, WhatsApp, call. Hidden on desktop (�
 - [ ] Decide on FAQ dialect ("ما لقيت جوابك؟" vs formal Arabic)
 - [ ] Approve the site credit in the footer
 - [ ] Final review of all copy
+- [ ] Decide on an analytics/cookies notice (PDPL)
 
 ### Code
 - [ ] Add LinkedIn URL to `CREDIT` in `Footer.astro`
