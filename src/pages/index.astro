@@ -10,13 +10,15 @@ import Process from '../components/Process.astro';
 import WhyUs from '../components/WhyUs.astro';
 import FAQ from '../components/FAQ.astro';
 import Contact from "../components/Contact.astro";
+import BusinessSchema from '../components/BusinessSchema.astro';
 ---
 
 <Layout
   title="شركة الحساب الرئيسي | محاسبون ومراجعون قانونيون في الرياض"
   description="مكتب محاسبة ومراجعة قانونية مرخّص في الرياض. نقدم خدمات المراجعة والتدقيق والخدمات المحاسبية للمنشآت بمختلف أحجامها. اطلب عرض سعر عبر واتساب."
 >
-  <main>
+<BusinessSchema />
+<main>
     <Hero />
     <About />
     <Services />
@@ -27,6 +29,6 @@ import Contact from "../components/Contact.astro";
     <WhyUs />
     <FAQ />
     <Contact />
-  </main>
+</main>
 
 </Layout>

@@ -1,0 +1,49 @@
+---
+/* ==============================================
+   Business info for Google (structured data, JSON-LD)
+   Not visible on the page. Test with Google's Rich Results Test.
+   ============================================== */
+import { PHONE_TEL, EMAIL, VAT_NUMBER, SOCIAL_LINKS } from '../data/contact';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'AccountingService',
+  '@id': new URL('/#organization', Astro.site).href,
+  name: 'شركة الحساب الرئيسي لخدمات المحاسبة',
+  alternateName: 'Master Account Co.',
+  description: 'محاسبون ومراجعون قانونيون في الرياض',
+  url: new URL('/', Astro.site).href,
+  // Large PNG in /public: Google needs at least 112×112 and a fixed URL
+  logo: new URL('/logo-512.png', Astro.site).href,
+  image: new URL('/og-image.jpg', Astro.site).href,
+  telephone: PHONE_TEL,
+  email: EMAIL,
+  vatID: VAT_NUMBER,
+
+  // Keep in sync with ADDRESS in contact.ts
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '6143 طريق الملك عبدالعزيز، حي العارض',
+    addressLocality: 'الرياض',
+    postalCode: '13342',
+    addressCountry: 'SA',
+  },
+
+  areaServed: { '@type': 'Country', name: 'المملكة العربية السعودية' },
+
+  // Keep in sync with WORKING_HOURS in contact.ts
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'],
+      opens: '09:00',
+      closes: '17:00',
+    },
+  ],
+
+  // Social profiles: tells Google these accounts belong to the company
+  sameAs: SOCIAL_LINKS.filter((social) => social.url).map((social) => social.url),
+};
+---
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
