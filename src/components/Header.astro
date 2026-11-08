@@ -200,6 +200,7 @@ const whatsappUrl = whatsappLink('السلام عليكم، اتواصل معك�
     overflow-y: auto;
     padding-block: var(--space-4);
     background-color: var(--color-bg-inverse);
+    color: var(--color-text-on-inverse); /* Stay light even when the header turns white */
   }
 
   .mobile-menu[hidden] {
@@ -305,13 +306,8 @@ const whatsappUrl = whatsappLink('السلام عليكم، اتواصل معك�
       text-decoration-color: var(--color-accent);
     }
 
-    .header-cta:hover {
-      color: var(--color-whatsapp-fg);
-      background-color: var(--color-whatsapp-bg);
-    }
-
-    /* Mouse: hovering over a menu item */
-    @media (hover: hover) {
+  /* Mouse: hovering over a menu item */
+  @media (hover: hover) {
       .mobile-menu a:hover {
         color: var(--color-highlight);
         background-color: var(--color-bg-inverse-subtle);
@@ -320,6 +316,11 @@ const whatsappUrl = whatsappLink('السلام عليكم، اتواصل معك�
       .mobile-menu a:hover .icon {
         transform: translateX(-4px);
       }
+    }
+
+    .header-cta:hover {
+      color: var(--color-whatsapp-fg);
+      background-color: var(--color-whatsapp-bg);
     }
   }
 
