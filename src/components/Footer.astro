@@ -4,7 +4,7 @@
    Mobile: stacked · Tablet: 2 columns · Desktop: 4 columns
    ============================================== */
 import { Image } from 'astro:assets';
-import logo from '../assets/logo.svg'
+import logo from '../assets/logo.png';
 import {
   PHONE_DISPLAY, PHONE_TEL, EMAIL, ADDRESS, MAPS_LINK, WORKING_HOURS,
   COMMERCIAL_REGISTRATION, VAT_NUMBER, SOCIAL_LINKS,
@@ -44,7 +44,7 @@ const year = new Date().getFullYear();
       <!-- ========== Brand + socials ========== -->
       <div class="brand">
         <a class="brand-link" href="/">
-          <span class="logo"><Image src={logo} alt="" width={56} height={56} /></span>
+          <span class="logo"><Image src={logo} alt="" width={56} height={56} densities={[1, 2, 3]}/></span>
           <span class="brand-text">
             <span class="brand-name">شركة الحساب الرئيسي لخدمات المحاسبة</span>
             <span class="brand-tagline">محاسبون ومراجعون قانونيون</span>

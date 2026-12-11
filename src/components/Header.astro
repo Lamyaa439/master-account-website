@@ -46,8 +46,8 @@ const whatsappUrl = whatsappLink('السلام عليكم، اتواصل معك�
     <div class='container header-inner'>
         <!-- Brand  -->
          <a href="/" class="brand">
-            <span>
-                <img src={logo.src} alt="" width="36" height="36" />           
+            <span class = "brand-logo">
+                <Image src={logo} alt="" width={40} height={40} densities={[1, 2, 3]} loading="eager" />           
             </span>
             <span class="brand-text">
                 <span class="brand-name">شركة الحساب الرئيسي لخدمات المحاسبة</span>
@@ -149,7 +149,7 @@ const whatsappUrl = whatsappLink('السلام عليكم، اتواصل معك�
     width: 44px;
     height: 44px;
     background-color: var(--color-bg-surface);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-full); /* circle, like the original logo */
   }
 
   .brand-text {
